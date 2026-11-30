@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">FloraDesk</title>
+  <defs>
+    <linearGradient id="purple" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#6938D3"/>
+      <stop offset="1" stop-color="#C18AF4"/>
+    </linearGradient>
+    <linearGradient id="peach" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#FFAF81"/>
+      <stop offset="1" stop-color="#FFD8BE"/>
+    </linearGradient>
+  </defs>
+  <path d="M27 26C35 16 48 16 55 26C62 36 55 49 44 54C34 59 24 51 23 42C22 36 23 31 27 26Z" fill="url(#peach)"/>
+  <path d="M8 49C5 37 16 19 31 10C38 6 44 4 46 10C51 23 45 42 32 51C21 59 10 59 8 49Z" fill="url(#purple)"/>
+  <path d="M27 26C32 19 39 17 47 20C47 32 40 45 32 51C26 47 23 42 23 36C23 32 25 28 27 26Z" fill="#6938D3" opacity=".35"/>
+</svg>
