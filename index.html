@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,69 +11,133 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
       referrerpolicy="no-referrer"
     />
+    <link rel="stylesheet" href="./css/style.css" />
   </head>
-  <body class="ml-72 p-6 bg-[#E7F3E9]">
+  <body class="min-h-screen bg-[#E7F3E9]">
     <header
-      class="fixed top-4 left-4 bottom-4 p-5 bg-[#172F23] rounded-3xl w-64 flex flex-col"
+      class="fixed top-4 left-4 right-4 z-50 bg-[#172F23] rounded-3xl p-4 flex flex-wrap items-center justify-between md:right-auto md:bottom-4 md:w-20 md:flex-col md:justify-start md:flex-nowrap lg:w-64 lg:p-5"
     >
       <div class="flex items-center gap-3">
         <img src="./assets/images/logo.svg" alt="Logo" class="w-10 h-10" />
-        <h1 class="text-2xl font-bold text-white">FloraDesk</h1>
+        <h1 class="text-2xl font-bold text-white md:hidden lg:block">
+          FloraDesk
+        </h1>
       </div>
-      <nav class="flex flex-col gap-6 mt-10">
-        <a href="" class="text-white font-bold text-xl"
-          ><i class="fa fa-table" aria-hidden="true"></i>Tableau de bord</a
+      <button
+        type="button"
+        id="menu-btn"
+        aria-label="Ouvrir le menu"
+        aria-controls="navigation"
+        aria-expanded="false"
+        class="text-white text-2xl md:hidden"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav
+        id="navigation"
+        class="hidden md:flex flex-col gap-6 w-full mt-6 md:mt-10"
+      >
+        <a
+          href="#dashboard"
+          class="flex items-center gap-3 text-white font-bold text-lg md:justify-center lg:justify-start lg:text-xl"
+          aria-label="Tableau de bord"
         >
-        <a href="" class="text-white font-bold text-xl"
-          ><i class="fa fa-cube" aria-hidden="true"></i>Inventaire</a
+          <i class="fa fa-table" aria-hidden="true"></i>
+          <span class="md:hidden lg:block">Tableau de bord</span>
+        </a>
+        <a
+          href="#inventory"
+          class="flex items-center gap-3 text-white font-bold text-lg md:justify-center lg:justify-start lg:text-xl"
+          aria-label="Inventaire"
         >
-        <a href="" class="text-white font-bold text-xl"
-          ><i class="fa-solid fa-cloud"></i>Météo agricole</a
+          <i class="fa fa-cube" aria-hidden="true"></i>
+          <span class="md:hidden lg:block">Inventaire</span>
+        </a>
+        <a
+          href="#weather"
+          class="flex items-center gap-3 text-white font-bold text-lg md:justify-center lg:justify-start lg:text-xl"
+          aria-label="Météo agricole"
         >
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <span class="md:hidden lg:block">Météo agricole</span>
+        </a>
       </nav>
-      <footer class="mt-auto flex flex-col gap-10">
-        <div
-          class="bg-white rounded-xl flex flex-col items-center justify-center"
-        >
-          <h5 class="font-bold">Gestion de pépinière</h5>
-          <small class="text-gray-500">Cultivez votre inventaire</small>
+      <div class="hidden lg:block mt-auto w-full">
+        <div class="bg-white rounded-xl p-3 text-center">
+          <p class="font-bold">Gestion de pépinière</p>
+          <small>Cultivez votre inventaire</small>
         </div>
-        <small class="text-white">© 2026 FloraDesk</small>
-      </footer>
+        <p class="text-white text-sm mt-10">© 2026 FloraDesk</p>
+      </div>
     </header>
-    <main>
-      <section class="">
-        <div class="flex justify-between">
+    <main class="px-4 pt-28 pb-6 md:ml-28 md:pt-4 lg:ml-72 lg:p-6">
+      <section id="dashboard" class="flex flex-col gap-6">
+        <header
+          class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+        >
           <div>
-            <h3 class="font-black text-4xl">Tableau de bord</h3>
-            <small class="text-base text-gray-600"
-              >Gérez votre pépinière en toute simplicité.</small
-            >
+            <h2 class="font-black text-2xl lg:text-3xl xl:text-4xl">
+              Tableau de bord
+            </h2>
+            <p class="text-sm lg:text-base text-gray-600">
+              Gérez votre pépinière en toute simplicité.
+            </p>
           </div>
           <button
-            class="bg-[#237B47] rounded-xl w-60 h-15 text-white font-bold"
+            type="button"
+            class="bg-[#237B47] rounded-xl text-white font-bold px-4 py-3 w-full sm:w-auto shrink-0 hover:bg-green-800 transition"
           >
             + Ajouter une plante
           </button>
-        </div>
-        <div class="flex">
-          <article>
-            <h5><i class="fa-solid fa-seedling"></i>Total références</h5>
-            <p>120</p>
-            <small>Espèces enregistrées</small>
+        </header>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Total références -->
+          <article
+            class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+          >
+            <h3 class="flex items-center gap-2">
+              <i
+                class="fa-solid fa-seedling text-green-700"
+                aria-hidden="true"
+              ></i>
+              Total références
+            </h3>
+            <p class="font-black text-2xl 2xl:text-4xl">120</p>
+            <small class="text-gray-500"> Espèces enregistrées </small>
           </article>
-          <article>
-            <h5><i class="fa-solid fa-boxes-stacked"></i>Total références</h5>
-            <p>3450</p>
-            <small>Unités disponibles</small>
+          <article
+            class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+          >
+            <h3 class="flex items-center gap-2">
+              <i
+                class="fa-solid fa-boxes-stacked text-blue-600"
+                aria-hidden="true"
+              ></i>
+              Stock total
+            </h3>
+            <p class="font-black text-2xl 2xl:text-4xl">3450</p>
+            <small class="text-gray-500"> Unités disponibles </small>
           </article>
-          <article>
-            <h5><i class="fa-solid fa-coins "></i>Total références</h5>
-            <p>485 250 DH</p>
-            <small>Valeur de l'inventaire</small>
+          <article
+            class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:col-span-2 xl:col-span-1"
+          >
+            <h3 class="flex items-center gap-2">
+              <i
+                class="fa-solid fa-coins text-amber-600"
+                aria-hidden="true"
+              ></i>
+              Valeur du stock
+            </h3>
+            <p class="font-black text-2xl 2xl:text-4xl">485 250 DH</p>
+            <small class="text-gray-500"> Valeur de l'inventaire </small>
           </article>
         </div>
       </section>
+
+      <section id="weather"></section>
+      <section id="inventory"></section>
     </main>
+
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>
