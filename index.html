@@ -80,87 +80,135 @@
       </div>
     </header>
     <section
-      id="dashboard"
-      class="rounded-3xl bg-[#F0EDFC] lg:bg-[url('./assets/images/hero-plant.svg')] bg-no-repeat bg-cover bg-right px-6 py-10 md:px-10 lg:px-16 lg:py-12"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1fr_1fr_1fr_1.7fr] gap-5 mt-6"
+      aria-label="Statistiques et météo agricole"
     >
-      <div class="flex flex-col gap-4 max-w-full md:max-w-[55%]">
-        <p
-          class="flex items-center gap-4 text-sm font-semibold tracking-wide text-[#6D7394]"
-        >
-          VOTRE PÉPINIÈRE
-
-          <span class="w-12 h-px bg-[#B9A5E8]"></span>
-        </p>
-        <h2
-          class="text-3xl md:text-4xl xl:text-5xl font-bold tracking-tight text-[#0D1333]"
-        >
-          Gérez, cultivez, progressez.
-        </h2>
-        <p class="text-base lg:text-lg text-[#6D7394] max-w-lg">
-          Un espace intelligent pour votre inventaire et le suivi de vos
-          plantes.
-        </p>
-        <div class="flex flex-col sm:flex-row flex-wrap gap-4 mt-2">
-          <button
-            id="add-plant-btn"
-            type="button"
-            class="flex items-center justify-center gap-3 bg-[#6938D3] text-white rounded-full px-7 py-3 font-medium hover:bg-[#5829BC]"
-          >
-            <i class="fa-solid fa-plus" aria-hidden="true"></i>
-            Ajouter une plante
-          </button>
-          <a
-            href="#inventory"
-            class="flex items-center justify-center gap-3 border border-[#DCD6ED] rounded-full px-6 py-3 font-medium text-[#0D1333] hover:bg-white"
-          >
-            <i class="fa-regular fa-circle-play" aria-hidden="true"></i>
-            Voir l'inventaire
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
       <article
-        class="bg-white rounded-3xl border border-[#EEEBF5] shadow-sm p-5 flex flex-col gap-5"
+        class="relative overflow-hidden bg-white rounded-3xl border border-[#EEEBF5] shadow-sm p-5 flex flex-col gap-4 min-h-[160px]"
       >
         <div class="flex items-center gap-3">
           <div
-            class="w-12 h-12 rounded-xl bg-[#EDE5FF] flex items-center justify-center"
+            class="w-12 h-12 shrink-0 rounded-xl bg-[#EDE5FF] flex items-center justify-center"
           >
             <i class="fa-solid fa-cube text-2xl text-[#6938D3]"></i>
           </div>
           <h3 class="font-medium">Total références</h3>
         </div>
-        <p id="total-references" class="text-3xl xl:text-4xl font-bold">120</p>
+        <p id="total-references" class="relative z-10 text-4xl font-bold">
+          120
+        </p>
+        <img
+          src="./assets/images/wave-purple.svg"
+          alt=""
+          class="absolute bottom-0 right-0 w-1/2"
+        />
       </article>
       <article
-        class="bg-white rounded-3xl border border-[#EEEBF5] shadow-sm p-5 flex flex-col gap-5"
+        class="relative overflow-hidden bg-white rounded-3xl border border-[#EEEBF5] shadow-sm p-5 flex flex-col gap-4 min-h-[160px]"
       >
         <div class="flex items-center gap-3">
           <div
-            class="w-12 h-12 rounded-xl bg-[#FFEDD5] flex items-center justify-center"
+            class="w-12 h-12 shrink-0 rounded-xl bg-[#FFEDD5] flex items-center justify-center"
           >
             <i class="fa-solid fa-layer-group text-2xl text-orange-600"></i>
           </div>
           <h3 class="font-medium">Stock total</h3>
         </div>
-        <p id="total-stock" class="text-3xl xl:text-4xl font-bold">3 450</p>
+        <p id="total-stock" class="relative z-10 text-4xl font-bold">3 450</p>
+        <img
+          src="./assets/images/wave-orange.svg"
+          alt=""
+          class="absolute bottom-0 right-0 w-1/2"
+        />
       </article>
       <article
-        class="bg-white rounded-3xl border border-[#EEEBF5] shadow-sm p-5 flex flex-col gap-5 sm:col-span-2 lg:col-span-1"
+        class="relative overflow-hidden bg-white rounded-3xl border border-[#EEEBF5] shadow-sm p-5 flex flex-col gap-4 min-h-[160px]"
       >
         <div class="flex items-center gap-3">
           <div
-            class="w-12 h-12 rounded-xl bg-[#DBEAFE] flex items-center justify-center"
+            class="w-12 h-12 shrink-0 rounded-xl bg-[#DBEAFE] flex items-center justify-center"
           >
             <i class="fa-solid fa-coins text-2xl text-blue-600"></i>
           </div>
           <h3 class="font-medium">Valeur du stock</h3>
         </div>
-        <p id="stock-value" class="text-3xl xl:text-4xl font-bold">
+        <p
+          id="stock-value"
+          class="relative z-10 text-2xl 2xl:text-3xl font-bold"
+        >
           485 250 DH
         </p>
+        <img
+          src="./assets/images/wave-blue.svg"
+          alt=""
+          class="absolute bottom-0 right-0 w-1/2"
+        />
       </article>
+      <article
+        id="weather"
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#D4DCFC] to-[#F1E5FA] p-5 pb-10 min-h-[160px] flex flex-col sm:flex-row flex-wrap items-center justify-between gap-4 lg:col-span-3 xl:col-span-1"
+      >
+        <div class="relative z-10 flex items-center gap-3">
+          <i
+            id="weather-icon"
+            class="fa-solid fa-sun text-yellow-400 text-5xl"
+            aria-hidden="true"
+          ></i>
+          <div>
+            <!-- City -->
+            <div class="flex items-center gap-1">
+              <i class="fa-solid fa-location-dot text-xs"></i>
+              <select
+                id="weather-city"
+                aria-label="Choisir une ville"
+                class="bg-transparent text-sm font-medium"
+              >
+                <option value="Youssoufia">Youssoufia</option>
+                <option value="Marrakech">Marrakech</option>
+                <option value="Casablanca">Casablanca</option>
+                <option value="Agadir">Agadir</option>
+                <option value="Rabat">Rabat</option>
+              </select>
+            </div>
+            <p id="temperature" class="text-4xl font-bold">24°C</p>
+            <p id="weather-description" class="text-sm">Ensoleillé</p>
+          </div>
+        </div>
+        <div class="relative z-10 flex flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-wind w-5"></i>
+            <strong id="wind-speed" class="text-sm"> 12 km/h </strong>
+            <small class="text-[#6D7394]">Vent</small>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-droplet w-5"></i>
+            <strong id="precipitation" class="text-sm"> 0 mm </strong>
+            <small class="text-[#6D7394]">Précipitations</small>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-droplet w-5"></i>
+            <strong id="humidity" class="text-sm"> 46 % </strong>
+            <small class="text-[#6D7394]">Humidité</small>
+          </div>
+        </div>
+        <img
+          src="./assets/images/wave-weather.svg"
+          alt=""
+          class="absolute bottom-0 left-0 w-full h-10"
+        />
+      </article>
+    </section>
+    <aside class="flex items-center gap-4 bg-[#EDE5FF] rounded-2xl p-4 mt-4">
+      <i class="fa-solid fa-lightbulb text-2xl text-[#6938D3]"></i>
+      <div>
+        <h3 class="font-semibold text-[#6938D3]">Conseil agricole</h3>
+        <p id="weather-advice" class="text-sm">
+          Vérifiez l'humidité du sol avant d'arroser vos plantes.
+        </p>
+      </div>
+    </aside>
+    <section>
+        
     </section>
   </body>
 </html>
