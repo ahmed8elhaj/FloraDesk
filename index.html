@@ -207,13 +207,9 @@
         </p>
       </div>
     </aside>
-    <section id="inventory" class="mt-8 flex flex-col gap-5">
-      <header class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="text-2xl md:text-3xl font-bold">Inventaire des plantes</h2>
-        <p id="plants-count" class="text-sm text-[#6D7394]">120 références</p>
-      </header>
+    <div class="flex flex-col xl:flex-row xl:items-center gap-4">
       <div
-        class="flex items-center gap-3 bg-white border border-[#E5DFF5] rounded-2xl px-4 py-3"
+        class="flex items-center gap-3 bg-white border border-[#E5DFF5] rounded-2xl px-4 py-3 w-full xl:w-64 shrink-0"
       >
         <i
           class="fa-solid fa-magnifying-glass text-[#6D7394]"
@@ -223,80 +219,31 @@
           type="search"
           id="search-input"
           aria-label="Rechercher une plante"
-          placeholder="Rechercher une plante..."
+          placeholder="Rechercher..."
           class="bg-transparent w-full outline-none"
         />
       </div>
-      <div
-        class="flex flex-col xl:flex-row xl:items-center justify-between gap-4"
-      >
-        <div id="category-filters" class="flex flex-wrap gap-2">
-          <button
-            type="button"
-            data-category="all"
-            class="bg-[#6938D3] text-white rounded-full px-4 py-2 text-sm"
-          >
-            <i class="fa-solid fa-border-all"></i>
-            Toutes
-          </button>
-          <button
-            type="button"
-            data-category="Aromatique"
-            class="bg-white border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#EDE5FF]"
-          >
-            <i class="fa-solid fa-leaf"></i>
-            Aromatiques
-          </button>
-          <button
-            type="button"
-            data-category="Plante d'intérieur"
-            class="bg-white border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#EDE5FF]"
-          >
-            <i class="fa-solid fa-house"></i>
-            Intérieur
-          </button>
-          <button
-            type="button"
-            data-category="Arbre fruitier"
-            class="bg-white border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#EDE5FF]"
-          >
-            <i class="fa-solid fa-apple-whole"></i>
-            Fruitiers
-          </button>
-          <button
-            type="button"
-            data-category="Succulente"
-            class="bg-white border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#EDE5FF]"
-          >
-            <i class="fa-solid fa-seedling"></i>
-            Succulentes
-          </button>
-          <button
-            type="button"
-            data-category="Plante ornementale"
-            class="bg-white border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#EDE5FF]"
-          >
-            <i class="fa-solid fa-spa"></i>
-            Ornementales
-          </button>
-        </div>
-        <select
-          id="sort-select"
-          aria-label="Trier les plantes"
-          class="bg-white border border-[#E5DFF5] rounded-full px-4 py-2 text-sm w-full sm:w-auto"
+      <div id="category-filters" class="flex flex-wrap gap-2 flex-1">
+        <button
+          type="button"
+          data-category="all"
+          class="bg-[#6938D3] text-white rounded-full px-4 py-2 text-sm"
         >
-          <option value="name-asc">Nom : A - Z</option>
-          <option value="name-desc">Nom : Z - A</option>
-          <option value="price-asc">Prix croissant</option>
-          <option value="price-desc">Prix décroissant</option>
-          <option value="quantity-asc">Stock croissant</option>
-          <option value="quantity-desc">Stock décroissant</option>
-        </select>
+          Toutes
+        </button>
       </div>
-      <div
-        id="plants-container"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
-      ></div>
-    </section>
+      <select
+        id="sort-select"
+        aria-label="Trier les plantes"
+        class="bg-white border border-[#E5DFF5] rounded-2xl px-4 py-3 text-sm w-full xl:w-auto shrink-0"
+      >
+        <option value="name-asc">Nom : A - Z</option>
+        <option value="name-desc">Nom : Z - A</option>
+        <option value="price-asc">Prix croissant</option>
+        <option value="price-desc">Prix décroissant</option>
+        <option value="quantity-asc">Stock croissant</option>
+        <option value="quantity-desc">Stock décroissant</option>
+      </select>
+    </div>
   </body>
 </html>
