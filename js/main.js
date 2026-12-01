@@ -1,8 +1,12 @@
-import { createCategoryButton } from "./ui.js";
+import {
+  createCategoryButton,
+  createPlanteArticle,
+  plantsContainer,
+} from "./ui.js";
 import { getPlants } from "./plants-api.js";
-
-async function createCategory() {
-  const plants = await getPlants();
+import { saveToLS, readFromLS,PLANTS_KEY } from "./storage.js";
+function createCategory() {
+  const plants = readFromLS(PLANTS_KEY);
   const categories = [];
   plants.forEach((element) => {
     const exists = categories.some((c) => {
@@ -15,5 +19,13 @@ async function createCategory() {
     createCategoryButton(element);
   });
 }
-
+function createPlantes() {
+  const plants = readFromLS(PLANTS_KEY);
+  plantsContainer.innerHTML = "";
+  plants.forEach((element) => {
+    createPlanteArticle(element);
+  });
+}
+getPlants()
 createCategory();
+createPlantes();
