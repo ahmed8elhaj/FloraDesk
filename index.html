@@ -384,7 +384,176 @@
           </article>
         </div>
       </section>
+
       
+      <div
+  id="plant-modal"
+  class="fixed inset-0 z-50 flex hidden items-center justify-center bg-black/50 p-4"
+>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+          class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 md:p-8"
+        >
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div>
+              <h2 id="modal-title" class="text-2xl font-bold">
+                Ajouter une plante
+              </h2>
+              <p class="text-sm text-[#6D7394] mt-2">
+                Renseignez les informations de votre plante.
+              </p>
+            </div>
+            <button
+              id="close-modal-btn"
+              type="button"
+              aria-label="Fermer le formulaire"
+              class="text-[#6D7394] hover:text-red-600 text-xl"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <form id="plant-form" class="flex flex-col gap-6">
+            <input type="hidden" id="plant-id" name="id" />
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="flex flex-col gap-2">
+                <label for="plant-name" class="text-sm font-medium">
+                  Nom de la plante *
+                </label>
+                <input
+                  type="text"
+                  id="plant-name"
+                  name="name"
+                  placeholder="Ex : Menthe Verte"
+                  required
+                  class="border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="scientific-name" class="text-sm font-medium">
+                  Nom scientifique *
+                </label>
+                <input
+                  type="text"
+                  id="scientific-name"
+                  name="scientificName"
+                  placeholder="Ex : Mentha spicata"
+                  required
+                  class="border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="plant-category" class="text-sm font-medium">
+                  Catégorie *
+                </label>
+                <select
+                  id="plant-category"
+                  name="category"
+                  required
+                  class="bg-white border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                >
+                  <option value="">Choisir une catégorie</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="plant-exposition" class="text-sm font-medium">
+                  Exposition *
+                </label>
+                <select
+                  id="plant-exposition"
+                  name="exposition"
+                  required
+                  class="bg-white border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                >
+                  <option value="">Choisir une exposition</option>
+                  <option value="Plein soleil">Plein soleil</option>
+                  <option value="Mi-ombre">Mi-ombre</option>
+                  <option value="Ombre">Ombre</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="plant-watering" class="text-sm font-medium">
+                  Arrosage *
+                </label>
+                <select
+                  id="plant-watering"
+                  name="watering"
+                  required
+                  class="bg-white border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                >
+                  <option value="">Choisir un arrosage</option>
+                  <option value="Faible">Faible</option>
+                  <option value="Modéré">Modéré</option>
+                  <option value="Fréquent">Fréquent</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="plant-quantity" class="text-sm font-medium">
+                  Quantité *
+                </label>
+                <input
+                  type="number"
+                  id="plant-quantity"
+                  name="quantity"
+                  placeholder="Ex : 46"
+                  min="0"
+                  step="1"
+                  required
+                  class="border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                />
+              </div>
+              <div class="flex flex-col gap-2 md:col-span-2">
+                <label for="plant-price" class="text-sm font-medium">
+                  Prix unitaire (DH) *
+                </label>
+                <input
+                  type="number"
+                  id="plant-price"
+                  name="price"
+                  placeholder="Ex : 15.00"
+                  min="0"
+                  step="0.01"
+                  required
+                  class="border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                />
+              </div>
+              <div class="flex flex-col gap-2 md:col-span-2">
+                <label for="plant-image" class="text-sm font-medium">
+                  URL de l'image *
+                </label>
+                <input
+                  type="url"
+                  id="plant-image"
+                  name="image"
+                  placeholder="https://..."
+                  required
+                  class="border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                />
+              </div>
+            </div>
+            <div
+              class="flex flex-col sm:flex-row justify-end gap-3 border-t border-[#EEEBF5] pt-5"
+            >
+              <button
+                id="cancel-form-btn"
+                type="button"
+                class="border border-[#E5DFF5] text-[#6D7394] rounded-xl px-6 py-3 font-medium hover:bg-[#F8F7FC]"
+              >
+                Annuler
+              </button>
+              <button
+                id="save-plant-btn"
+                type="submit"
+                class="bg-[#6938D3] text-white rounded-xl px-6 py-3 font-medium hover:bg-[#5829BC]"
+              >
+                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                Enregistrer
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
     </main>
     <script type="module" src="./js/main.js"></script>
   </body>
