@@ -140,3 +140,18 @@ export function openPlantForm() {
 export function closePlantForm() {
   plantModal.classList.add("hidden");
 }
+
+export function getPlantFormData() {
+  const plant = {
+    name: document.getElementById("plant-name").value,
+    scientificName: document.getElementById("scientific-name").value,
+    category: document.getElementById("plant-category").value,
+    exposition: document.getElementById("plant-exposition").value,
+    watering: document.getElementById("plant-watering").value,
+    quantity: Number(document.getElementById("plant-quantity").value),
+    price: Number(document.getElementById("plant-price").value),
+    image: document.getElementById("plant-image").value
+  };
+
+  return plant;
+}
