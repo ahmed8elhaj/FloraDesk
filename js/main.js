@@ -1,10 +1,13 @@
-import {
-  createCategoryButton,
-  createPlanteArticle,
-  plantsContainer,
-} from "./ui.js";
+import {createCategoryButton,createPlanteArticle,plantsContainer} from "./ui.js";
 import { getPlants } from "./plants-api.js";
 import { saveToLS, readFromLS,PLANTS_KEY } from "./storage.js";
+import { openPlantForm, closePlantForm } from "./ui.js";
+
+const addPlantBtn = document.getElementById("add-plant-btn");
+const closeModalBtn = document.getElementById("close-modal-btn");
+const cancelFormBtn = document.getElementById("cancel-form-btn");
+
+
 function createCategory() {
   const plants = readFromLS(PLANTS_KEY);
   const categories = [];
@@ -26,6 +29,11 @@ function createPlantes() {
     createPlanteArticle(element);
   });
 }
+
+addPlantBtn.addEventListener("click", openPlantForm);
+closeModalBtn.addEventListener("click", closePlantForm);
+cancelFormBtn.addEventListener("click", closePlantForm);
+
 getPlants()
 createCategory();
 createPlantes();

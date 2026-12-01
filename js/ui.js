@@ -1,5 +1,6 @@
 const categoryFilters = document.getElementById("category-filters");
 export const plantsContainer = document.getElementById("plants-container");
+const plantModal = document.getElementById("plant-modal");
 
 export function createCategoryButton(element) {
   const categoryButton = document.createElement("button");
@@ -132,3 +133,10 @@ export function createPlanteArticle(element) {
   plantsContainer.append(planteArticle);
 }
 
+export function openPlantForm() {
+  plantModal.classList.remove("hidden");
+}
+
+export function closePlantForm() {
+  plantModal.classList.add("hidden");
+}
