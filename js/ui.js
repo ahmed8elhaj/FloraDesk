@@ -1,8 +1,26 @@
+import {
+  weatherConditions,
+  windConditions,
+  precipitationConditions,
+  humidityConditions,
+} from "./weather-condition.js";
+
 const categoryFilters = document.getElementById("category-filters");
 export const plantsContainer = document.getElementById("plants-container");
 const plantModal = document.getElementById("plant-modal");
 const plantCategory = document.getElementById("plant-category");
 
+const temperature = document.getElementById("temperature");
+const weatherIcon = document.getElementById("weather-icon");
+const weatherDescription = document.getElementById("weather-description");
+const windSpeed = document.getElementById("wind-speed");
+const windSpeedDescription = document.getElementById("wind-speed-description");
+const precipitation = document.getElementById("precipitation");
+const precipitationDescription = document.getElementById(
+  "precipitation-description",
+);
+const humidity = document.getElementById("humidity");
+const humidityDescription = document.getElementById("humidity-description");
 
 export function createCategoryButton(element) {
   const categoryButton = document.createElement("button");
@@ -152,13 +170,11 @@ export function getPlantFormData() {
     watering: document.getElementById("plant-watering").value,
     quantity: Number(document.getElementById("plant-quantity").value),
     price: Number(document.getElementById("plant-price").value),
-    image: document.getElementById("plant-image").value
+    image: document.getElementById("plant-image").value,
   };
 
   return plant;
 }
-
-
 
 export function createCategoryOption(category) {
   const categoryOption = document.createElement("option");
@@ -167,4 +183,56 @@ export function createCategoryOption(category) {
   categoryOption.innerText = category;
 
   plantCategory.append(categoryOption);
+}
+
+export function updateWeatherDashboard(temp, WeatherCode, wind, precip, humid) {
+  temperature.innerHTML = "";
+  weatherIcon.innerHTML = "";
+  weatherDescription.innerHTML = "";
+
+  temperature.innerText = `${temp} °C`;
+
+  const condition = weatherConditions[WeatherCode] || [
+    "Météo inconnue",
+    "fa-circle-question",
+    "text-gray-400",
+  ];
+  weatherIcon.className = `fa-solid ${condition[1]} ${condition[2]} text-5xl`;
+  weatherDescription.innerText = condition[0];
+
+  windSpeed.innerHTML = "";
+  windSpeedDescription.innerHTML = "";
+  windSpeed.innerText = `${wind} km/h`;
+
+  let description = "Calme";
+  for (const key in windConditions) {
+    if (wind >= Number(key)) {
+      description = windConditions[key];
+    }
+  }
+  windSpeedDescription.innerText = description;
+
+  precipitation.innerHTML = "";
+  precipitationDescription.innerHTML = "";
+  precipitation.innerText = `${precip} mm`;
+
+  let perciptionDescription = "Aucune précipitation";
+  for (const key in precipitationConditions) {
+    if (precip >= Number(key)) {
+      perciptionDescription = precipitationConditions[key];
+    }
+  }
+  precipitationDescription.innerText = perciptionDescription;
+
+  humidity.innerHTML = "";
+  humidityDescription.innerHTML = "";
+
+  humidity.innerText = `${humid} %`;
+  let humidityDescrip = "Très faible";
+  for (const key in humidityConditions) {
+    if (humid >= Number(key)) {
+      humidityDescrip = humidityConditions[key];
+    }
+  }
+  humidityDescription.innerText = humidityDescrip;
 }

@@ -1,17 +1,10 @@
 import { saveToLS, readFromLS, PLANTS_KEY } from "./storage.js";
+import { agriculturalAdvice } from "./weather-condition.js";
 
 const totalReferences = document.getElementById("total-references");
 const totalStock = document.getElementById("total-stock");
 const stockValue = document.getElementById("stock-value");
-
-const temperature = document.getElementById("temperature");
-const weatherDescription = document.getElementById("weather-description");
-const windSpeed = document.getElementById("wind-speed");
-const windSpeedDescription = document.getElementById("wind-speed-description");
-const precipitation = document.getElementById("precipitation");
-const precipitationDescription = document.getElementById("precipitation-description");
-const humidity = document.getElementById("humidity");
-const humidityDescription = document.getElementById("humidity-description");
+const weatherAdvice = document.getElementById("weather-advice");
 
 export function updateDashboard() {
   const plants = readFromLS(PLANTS_KEY);
@@ -20,7 +13,8 @@ export function updateDashboard() {
   stockValue.innerHTML = "";
   totalReferences.innerText = plants.length;
   totalStock.innerText = calculStockTotal(plants).toLocaleString("fr-FR");
-  stockValue.innerText = calculStockValue(plants).toLocaleString("fr-FR") + " DH";
+  stockValue.innerText =
+    calculStockValue(plants).toLocaleString("fr-FR") + " DH";
 }
 
 function calculStockTotal(plants) {
@@ -39,8 +33,18 @@ function calculStockValue(plants) {
   return total;
 }
 
-export function updateWeatherDashboard(temp){
-temperature.innerHTML=""
-temperature.innerText=`${temp} °C`
+export function updateConseilAgricole(temp, wind, precip) {
+  let advice = "normal";
 
+  if (temp <= 0) {
+    advice = "frost";
+  } else if (wind >= 39) {
+    advice = "wind";
+  } else if (precip > 0) {
+    advice = "rain";
+  } else if (temp >= 35) {
+    advice = "heat";
+  }
+
+  weatherAdvice.innerText = agriculturalAdvice[advice];
 }
