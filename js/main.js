@@ -3,7 +3,10 @@ import { getPlants } from "./plants-api.js";
 import { saveToLS, readFromLS,PLANTS_KEY } from "./storage.js";
 import { openPlantForm, closePlantForm } from "./ui.js";
 import { getPlantFormData } from "./ui.js";
-import { validatePlant } from "./validation.js";
+import { validatePlant,isPlantExists } from "./validation.js";
+import { createCategoryOption } from "./ui.js";
+import { updateDashboard } from "./dashboard.js";
+
 
 
 const addPlantBtn = document.getElementById("add-plant-btn");
@@ -19,9 +22,7 @@ plantForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const newPlant = getPlantFormData();
   const error = validatePlant(newPlant);
-
   if (error !== null) {
-
     Swal.fire({
       icon: "error",
       title: "Données invalides",
@@ -29,7 +30,10 @@ plantForm.addEventListener("submit", (event) => {
     });
     return;
   }
-  console.log(newPlant);
+  isPlantExists(newPlant);
+  plantForm.reset();
+  closePlantForm();
+  console.log("Form closed");
 });
 
 
@@ -37,18 +41,23 @@ plantForm.addEventListener("submit", (event) => {
 function createCategory() {
   const plants = readFromLS(PLANTS_KEY);
   const categories = [];
+
   plants.forEach((element) => {
     const exists = categories.some((c) => {
       return c === element.category;
     });
-    if (exists === true) return;
+
+    if (exists) return;
+
     categories.push(element.category);
   });
+
   categories.forEach((element) => {
     createCategoryButton(element);
+    createCategoryOption(element);
   });
 }
-function createPlantes() {
+export function createPlantes() {
   const plants = readFromLS(PLANTS_KEY);
   plantsContainer.innerHTML = "";
   plants.forEach((element) => {
@@ -60,3 +69,4 @@ function createPlantes() {
 getPlants()
 createCategory();
 createPlantes();
+updateDashboard()

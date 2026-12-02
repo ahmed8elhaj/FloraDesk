@@ -1,6 +1,8 @@
 const categoryFilters = document.getElementById("category-filters");
 export const plantsContainer = document.getElementById("plants-container");
 const plantModal = document.getElementById("plant-modal");
+const plantCategory = document.getElementById("plant-category");
+
 
 export function createCategoryButton(element) {
   const categoryButton = document.createElement("button");
@@ -154,4 +156,15 @@ export function getPlantFormData() {
   };
 
   return plant;
+}
+
+
+
+export function createCategoryOption(category) {
+  const categoryOption = document.createElement("option");
+
+  categoryOption.value = category;
+  categoryOption.innerText = category;
+
+  plantCategory.append(categoryOption);
 }
