@@ -6,6 +6,8 @@ import { getPlantFormData } from "./ui.js";
 import { validatePlant,isPlantExists } from "./validation.js";
 import { createCategoryOption } from "./ui.js";
 import { updateDashboard } from "./dashboard.js";
+import { getGeocoding,getWeather } from "./weather-api.js";
+
 
 
 
@@ -13,6 +15,9 @@ const addPlantBtn = document.getElementById("add-plant-btn");
 const closeModalBtn = document.getElementById("close-modal-btn");
 const cancelFormBtn = document.getElementById("cancel-form-btn");
 const plantForm = document.getElementById("plant-form");
+
+const weatherCity= document.getElementById('weather-city')
+
 
 addPlantBtn.addEventListener("click", openPlantForm);
 closeModalBtn.addEventListener("click", closePlantForm);
@@ -35,6 +40,15 @@ plantForm.addEventListener("submit", (event) => {
   closePlantForm();
   console.log("Form closed");
 });
+
+weatherCity.addEventListener('change',async event=>{
+  let data = await getGeocoding(event.target.value)
+  let latitude =data.results[0].latitude ;
+  let longitude =data.results[0].longitude;
+  let weather= await getWeather(latitude,longitude)
+  console.log(weather);
+  
+})
 
 
 

@@ -136,9 +136,7 @@
             </div>
             <h3 class="font-medium">Total références</h3>
           </div>
-          <p id="total-references" class="relative z-10 text-4xl font-bold">
-            
-          </p>
+          <p id="total-references" class="relative z-10 text-4xl font-bold"></p>
           <img
             src="./assets/images/wave-purple.svg"
             alt=""
@@ -180,12 +178,7 @@
             </div>
             <h3 class="font-medium">Valeur du stock</h3>
           </div>
-          <p
-            id="stock-value"
-            class="relative z-10 text-4xl font-bold"
-          >
-            
-          </p>
+          <p id="stock-value" class="relative z-10 text-4xl font-bold"></p>
           <img
             src="./assets/images/wave-blue.svg"
             alt=""
@@ -214,11 +207,61 @@
                   aria-label="Choisir une ville"
                   class="bg-transparent text-sm font-medium"
                 >
-                  <option value="Youssoufia">Youssoufia</option>
-                  <option value="Marrakech">Marrakech</option>
-                  <option value="Casablanca">Casablanca</option>
-                  <option value="Agadir">Agadir</option>
-                  <option value="Rabat">Rabat</option>
+                  <option value="Youssoufia,Marrakesh-Safi">Youssoufia</option>
+                  <option value="Marrakech,Marrakesh-Safi">Marrakech</option>
+                  <option value="Casablanca,Casablanca-Settat">
+                    Casablanca
+                  </option>
+                  <option value="Agadir,Souss-Massa">Agadir</option>
+                  <option value="Rabat,Rabat-Sale-Kenitra">Rabat</option>
+                  <option value="Tangier,Tanger-Tetouan-Al Hoceima">
+                    Tanger
+                  </option>
+                  <option value="Fes,Fes-Meknes">Fès</option>
+                  <option value="Meknes,Fes-Meknes">Meknès</option>
+                  <option value="Oujda,Oriental">Oujda</option>
+                  <option value="Tetouan,Tanger-Tetouan-Al Hoceima">
+                    Tétouan
+                  </option>
+                  <option value="Kenitra,Rabat-Sale-Kenitra">Kénitra</option>
+                  <option value="Sale,Rabat-Sale-Kenitra">Salé</option>
+                  <option value="Safi,Marrakesh-Safi">Safi</option>
+                  <option value="El Jadida,Casablanca-Settat">El Jadida</option>
+                  <option value="Beni Mellal,Beni Mellal-Khenifra">
+                    Béni Mellal
+                  </option>
+                  <option value="Khouribga,Beni Mellal-Khenifra">
+                    Khouribga
+                  </option>
+                  <option value="Settat,Casablanca-Settat">Settat</option>
+                  <option value="Mohammedia,Casablanca-Settat">
+                    Mohammedia
+                  </option>
+                  <option value="Nador,Oriental">Nador</option>
+                  <option value="Taza,Fes-Meknes">Taza</option>
+                  <option value="Essaouira,Marrakesh-Safi">Essaouira</option>
+                  <option value="Ouarzazate,Draa-Tafilalet">Ouarzazate</option>
+                  <option value="Errachidia,Draa-Tafilalet">Errachidia</option>
+                  <option value="Taroudant,Souss-Massa">Taroudant</option>
+                  <option value="Tiznit,Souss-Massa">Tiznit</option>
+                  <option value="Guelmim,Guelmim-Oued Noun">Guelmim</option>
+                  <option value="Ifrane,Fes-Meknes">Ifrane</option>
+                  <option value="Azrou,Fes-Meknes">Azrou</option>
+                  <option value="Chefchaouen,Tanger-Tetouan-Al Hoceima">
+                    Chefchaouen
+                  </option>
+                  <option value="Al Hoceima,Tanger-Tetouan-Al Hoceima">
+                    Al Hoceïma
+                  </option>
+                  <option value="Larache,Tanger-Tetouan-Al Hoceima">
+                    Larache
+                  </option>
+                  <option value="Berkane,Oriental">Berkane</option>
+                  <option value="Sidi Bennour,Casablanca-Settat">
+                    Sidi Bennour
+                  </option>
+                  <option value="Chichaoua,Marrakesh-Safi">Chichaoua</option>
+                  <option value="Ben Guerir,Marrakesh-Safi">Benguerir</option>
                 </select>
               </div>
               <p id="temperature" class="text-4xl font-bold">24°C</p>
@@ -229,17 +272,17 @@
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-wind w-5" aria-hidden="true"></i>
               <strong id="wind-speed" class="text-sm"> 12 km/h </strong>
-              <small class="text-[#6D7394]">Vent</small>
+              <small id="wind-speed-description" class="text-[#6D7394]">Vent</small>
             </div>
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-droplet w-5" aria-hidden="true"></i>
               <strong id="precipitation" class="text-sm"> 0 mm </strong>
-              <small class="text-[#6D7394]">Précipitations</small>
+              <small id="precipitation-description" class="text-[#6D7394]">Précipitations</small>
             </div>
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-droplet w-5" aria-hidden="true"></i>
               <strong id="humidity" class="text-sm"> 46 % </strong>
-              <small class="text-[#6D7394]">Humidité</small>
+              <small id="humidity-description" class="text-[#6D7394]">Humidité</small>
             </div>
           </div>
           <img
@@ -385,11 +428,10 @@
         </div>
       </section>
 
-      
       <div
-  id="plant-modal"
-  class="fixed inset-0 z-50 flex hidden items-center justify-center bg-black/50 p-4"
->
+        id="plant-modal"
+        class="fixed inset-0 z-50 flex hidden items-center justify-center bg-black/50 p-4"
+      >
         <div
           role="dialog"
           aria-modal="true"
