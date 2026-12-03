@@ -52,14 +52,16 @@ export function validatePlant(plant) {
 
 export function isPlantExists(plant) {
   const plants = readFromLS(PLANTS_KEY);
-  const existingPlant = plants.find((element) => {
-    return element.name === plant.name;
-  });
+const existingPlant = plants.find((element) => {
+  return (element.name.trim().toLowerCase() ===plant.name.trim().toLowerCase()
+  );
+});
   if (existingPlant === undefined) {
+    plant.id = crypto.randomUUID();
     plants.push(plant);
   } else {
     existingPlant.quantity = existingPlant.quantity + plant.quantity;
   }
   saveToLS(PLANTS_KEY, plants);
-  createPlantes()
+  createPlantes();
 }
