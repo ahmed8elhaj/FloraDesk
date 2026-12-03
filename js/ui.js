@@ -223,11 +223,15 @@ export function updateWeatherDashboard(temp, WeatherCode, wind, precip, humid) {
   precipitation.innerText = `${precip} mm`;
 
   let perciptionDescription = "Aucune précipitation";
-  for (const key in precipitationConditions) {
-    if (precip >= Number(key)) {
+  const keys = Object.keys(precipitationConditions)
+    .map(Number)
+    .sort((a, b) => a - b);
+  for (const key of keys) {
+    if (precip >= key) {
       perciptionDescription = precipitationConditions[key];
     }
   }
+  precipitationDescription.innerText = perciptionDescription;
   precipitationDescription.innerText = perciptionDescription;
 
   humidity.innerHTML = "";

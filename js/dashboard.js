@@ -75,7 +75,6 @@ export function prepareEditPlant(plantId) {
 
 export function editPlant(updatedPlant) {
   const plants = readFromLS(PLANTS_KEY);
-
   const plant = plants.find((element) => {
     return element.id === updatedPlant.id;
   });
