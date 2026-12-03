@@ -56,10 +56,11 @@ export function isPlantExists(plant) {
     return element.name === plant.name;
   });
   if (existingPlant === undefined) {
+    plant.id = crypto.randomUUID();
     plants.push(plant);
   } else {
     existingPlant.quantity = existingPlant.quantity + plant.quantity;
   }
   saveToLS(PLANTS_KEY, plants);
-  createPlantes()
+  createPlantes();
 }

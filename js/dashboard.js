@@ -1,6 +1,7 @@
 import { saveToLS, readFromLS, PLANTS_KEY } from "./storage.js";
 import { agriculturalAdvice } from "./weather-condition.js";
-
+import { plantForm } from "./main.js";
+import { openPlantForm } from "./ui.js";
 const totalReferences = document.getElementById("total-references");
 const totalStock = document.getElementById("total-stock");
 const stockValue = document.getElementById("stock-value");
@@ -47,4 +48,41 @@ export function updateConseilAgricole(temp, wind, precip) {
   }
 
   weatherAdvice.innerText = agriculturalAdvice[advice];
+}
+
+export function deletePlant(plantId) {
+  let plants = readFromLS(PLANTS_KEY);
+  plants = plants.filter((element) => {
+    return element.id !== plantId;
+  });
+  saveToLS(PLANTS_KEY, plants);
+}
+
+export function prepareEditPlant(plantId) {
+  let plants = readFromLS(PLANTS_KEY);
+  let plant = plants.find((element) => {
+    return element.id === plantId;
+  });
+  if (!plant) return;
+  Object.entries(plant).forEach(([key, value]) => {
+    if (plantForm.elements[key]) {
+      plantForm.elements[key].value = value;
+    }
+  });
+  openPlantForm();
+
+}
+
+export function editPlant(updatedPlant) {
+  const plants = readFromLS(PLANTS_KEY);
+
+  const plant = plants.find((element) => {
+    return element.id === updatedPlant.id;
+  });
+
+  if (!plant) return;
+
+  Object.assign(plant, updatedPlant);
+
+  saveToLS(PLANTS_KEY, plants);
 }

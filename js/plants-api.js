@@ -1,5 +1,6 @@
-import { saveToLS, PLANTS_KEY } from "./storage.js";
+import { saveToLS,readFromLS, PLANTS_KEY } from "./storage.js";
 export async function getPlants() {
+  if (readFromLS(PLANTS_KEY) !== null) return;
   const response = await fetch("./data/plants.json");
 
   if (!response.ok) {

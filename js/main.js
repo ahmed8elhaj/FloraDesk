@@ -4,23 +4,35 @@ import {
   plantsContainer,
 } from "./ui.js";
 import { getPlants } from "./plants-api.js";
-import { saveToLS, readFromLS, PLANTS_KEY } from "./storage.js";
+import { readFromLS, PLANTS_KEY } from "./storage.js";
 import { openPlantForm, closePlantForm } from "./ui.js";
 import { getPlantFormData } from "./ui.js";
 import { validatePlant, isPlantExists } from "./validation.js";
 import { createCategoryOption } from "./ui.js";
-import { updateDashboard, updateConseilAgricole } from "./dashboard.js";
+import {
+  updateDashboard,
+  updateConseilAgricole,
+  deletePlant,
+  prepareEditPlant,
+  editPlant,
+} from "./dashboard.js";
 import { getGeocoding, getWeather } from "./weather-api.js";
 import { updateWeatherDashboard } from "./ui.js";
+import { searchPlant } from "./filters.js";
 
 const addPlantBtn = document.getElementById("add-plant-btn");
 const closeModalBtn = document.getElementById("close-modal-btn");
 const cancelFormBtn = document.getElementById("cancel-form-btn");
-const plantForm = document.getElementById("plant-form");
+export const plantForm = document.getElementById("plant-form");
 
 const weatherCity = document.getElementById("weather-city");
+const searchInput= document.getElementById('search-input')
 
-addPlantBtn.addEventListener("click", openPlantForm);
+addPlantBtn.addEventListener("click", () => {
+  plantForm.reset();
+  document.getElementById("plant-id").value = "";
+  openPlantForm();
+});
 closeModalBtn.addEventListener("click", closePlantForm);
 cancelFormBtn.addEventListener("click", closePlantForm);
 
@@ -36,10 +48,14 @@ plantForm.addEventListener("submit", (event) => {
     });
     return;
   }
-  isPlantExists(newPlant);
+  if (newPlant.id) {
+    editPlant(newPlant);
+    createPlantes();
+  } else {
+    isPlantExists(newPlant);
+  }
   plantForm.reset();
   closePlantForm();
-  console.log("Form closed");
 });
 
 weatherCity.addEventListener("change", async (event) => {
@@ -61,10 +77,46 @@ weatherCity.addEventListener("change", async (event) => {
   );
 });
 
+plantsContainer.addEventListener("click", (event) => {
+  const deleteBtn = event.target.closest("button[data-action=delete]");
+  const editBtn = event.target.closest("button[data-action=edit]");
+  if (
+    (!deleteBtn || !plantsContainer.contains(deleteBtn)) &&
+    (!editBtn || !plantsContainer.contains(editBtn))
+  )
+    return;
+  if (deleteBtn) {
+    Swal.fire({
+      title: "Êtes-vous sûr ?",
+      text: "Cette action est irréversible !",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#dc2626",
+      cancelButtonColor: "#6b7280",
+      confirmButtonText: "Oui, supprimer",
+      cancelButtonText: "Annuler",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const plantId = deleteBtn.dataset.id;
+        deletePlant(plantId);
+        createPlantes();
+      }
+    });
+  } else if (editBtn) {
+    const plantId = editBtn.dataset.id;
+    prepareEditPlant(plantId);
+  }
+});
+
+searchInput.addEventListener('input',event=>{
+  let searchValue= searchInput.value.trim().toLowerCase()
+  searchPlant(searchValue)
+})
+
+
 function createCategory() {
   const plants = readFromLS(PLANTS_KEY);
   const categories = [];
-
   plants.forEach((element) => {
     const exists = categories.some((c) => {
       return c === element.category;
@@ -86,9 +138,9 @@ export function createPlantes() {
   plants.forEach((element) => {
     createPlanteArticle(element);
   });
+  updateDashboard();
 }
 
-getPlants();
+await getPlants();
 createCategory();
 createPlantes();
-updateDashboard();

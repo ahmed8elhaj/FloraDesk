@@ -125,9 +125,12 @@ export function createPlanteArticle(element) {
   const actionsContainer = document.createElement("div");
   actionsContainer.className = "flex gap-3";
   const editButton = document.createElement("button");
+
   editButton.type = "button";
   editButton.className =
     "flex-1 bg-[#EDE5FF] text-[#6938D3] rounded-xl py-3 font-medium hover:bg-[#DDD0FA]";
+  editButton.dataset.id = element.id;
+  editButton.dataset.action = "edit";
   const editIcon = document.createElement("i");
   editIcon.className = "fa-solid fa-pen";
   editIcon.setAttribute("aria-hidden", "true");
@@ -137,6 +140,8 @@ export function createPlanteArticle(element) {
   deleteButton.className =
     "bg-red-100 text-red-600 rounded-xl px-4 py-3 hover:bg-red-200";
   deleteButton.ariaLabel = `Supprimer ${element.name}`;
+  deleteButton.dataset.id = element.id;
+  deleteButton.dataset.action = "delete";
   const deleteIcon = document.createElement("i");
   deleteIcon.className = "fa-solid fa-trash";
   deleteIcon.setAttribute("aria-hidden", "true");
@@ -163,6 +168,7 @@ export function closePlantForm() {
 
 export function getPlantFormData() {
   const plant = {
+    id: document.getElementById("plant-id").value,
     name: document.getElementById("plant-name").value,
     scientificName: document.getElementById("scientific-name").value,
     category: document.getElementById("plant-category").value,
