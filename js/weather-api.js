@@ -1,5 +1,5 @@
 export async function getGeocoding(city) {
-  const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&country=Morocco&countryCode=MA&count=1&language=en&format=json`);
+  const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city.split(",")[0].trim())}&countryCode=MA&count=1&language=en&format=json`);
 
   if (!response.ok) {
     throw new Error("Unable to load city: " + response.status);

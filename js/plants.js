@@ -25,7 +25,12 @@ export function deletePlant(plantId) {
 export function editPlant(updatedPlant) {
   const plants = readFromLS(PLANTS_KEY);
   const plant = plants.find((element) => String(element.id) === String(updatedPlant.id));
-  if (!plant) return;
+  if (!plant) throw new Error("Plante introuvable.");
+  const duplicate = plants.some((element) =>
+    String(element.id) !== String(plant.id) &&
+    element.name.trim().toLowerCase() === updatedPlant.name.trim().toLowerCase()
+  );
+  if (duplicate) throw new Error("Une autre plante porte déjà ce nom.");
   Object.assign(plant, updatedPlant, { id: plant.id });
   saveToLS(PLANTS_KEY, plants);
 }

@@ -30,6 +30,12 @@ const activeCategoryStyle =
 export const paginationContainer = document.getElementById(
   "pagination-container",
 );
+const weatherStatus = document.createElement("p");
+
+weatherStatus.className = "text-sm";
+weatherStatus.setAttribute("aria-live", "polite");
+
+document.getElementById("weather-city").parentElement.append(weatherStatus);
 
 export function setActiveCategory(button) {
   categoryFilters.querySelectorAll("button").forEach((element) => {
@@ -54,10 +60,20 @@ export function createPlanteArticle(element) {
   const planteArticle = document.createElement("article");
   planteArticle.className =
     "bg-white rounded-3xl border border-[#EEEBF5] shadow-sm overflow-hidden p-3 flex flex-col gap-4";
-  const planteImg = document.createElement("img");
-  planteImg.src = element.image;
-  planteImg.alt = element.name;
-  planteImg.className = "w-full h-48 object-cover rounded-2xl";
+  const planteImg = document.createElement(element.image ? "img" : "div");
+
+  if (element.image) {
+    planteImg.src = element.image;
+    planteImg.alt = element.name;
+    planteImg.className = "w-full h-48 object-cover rounded-2xl";
+  } else {
+    planteImg.className =
+      "w-full h-48 bg-[#EDE5FF] rounded-2xl flex items-center justify-center";
+    const icon = document.createElement("i");
+    icon.className = "fa-solid fa-seedling text-5xl text-[#6938D3]";
+    icon.setAttribute("aria-hidden", "true");
+    planteImg.append(icon);
+  }
   const plantInfo = document.createElement("div");
   plantInfo.className = "flex flex-col gap-4 px-2 pb-2 flex-1";
   const categoryStatusContainer = document.createElement("div");
@@ -71,12 +87,15 @@ export function createPlanteArticle(element) {
   const stockIcon = document.createElement("i");
   stockIcon.className = "fa-solid fa-circle text-[8px]";
   stockIcon.setAttribute("aria-hidden", "true");
-  if (element.quantity === 0) {
-    stockStatus.className = "text-red-700 text-xs font-medium";
-    stockStatus.append(stockIcon, " Rupture de stock");
-  } else if (element.quantity <= 5) {
-    stockStatus.className = "text-orange-700 text-xs font-medium";
-    stockStatus.append(stockIcon, " Stock critique");
+  if (element.quantity <= 5) {
+    stockStatus.className =
+      element.quantity === 0
+        ? "text-red-700 text-xs font-medium"
+        : "text-orange-700 text-xs font-medium";
+    stockStatus.append(
+      stockIcon,
+      element.quantity === 0 ? " Stock critique - Rupture" : " Stock critique",
+    );
   } else {
     stockStatus.className = "text-green-700 text-xs font-medium";
     stockStatus.append(stockIcon, " En stock");
@@ -114,7 +133,7 @@ export function createPlanteArticle(element) {
     wateringIcon.className = "fa-solid fa-droplet text-blue-300";
   } else if (element.watering === "Modéré") {
     wateringIcon.className = "fa-solid fa-droplet text-blue-500";
-  } else if (element.watering === "Élevé") {
+  } else if (["Élevé", "Fréquent"].includes(element.watering)) {
     wateringIcon.className = "fa-solid fa-droplet text-blue-700";
   } else {
     wateringIcon.className = "fa-solid fa-droplet text-gray-500";
@@ -187,6 +206,8 @@ export function closePlantForm() {
 
 export function prepareEditPlant(plant) {
   if (!plant) return;
+  plantForm.reset();
+  clearFormErrors();
   Object.entries(plant).forEach(([key, value]) => {
     if (plantForm.elements[key]) {
       plantForm.elements[key].value = value;
@@ -195,29 +216,101 @@ export function prepareEditPlant(plant) {
   openPlantForm();
 }
 
+export function setInventoryStatus(status, message) {
+  plantsContainer.replaceChildren();
+  paginationContainer.replaceChildren();
+  const container = document.createElement("p");
+  container.className = "col-span-full flex items-center justify-center gap-2 py-12";
+  container.setAttribute("role", status === "error" ? "alert" : "status");
+  const icon = document.createElement("i");
+  icon.setAttribute("aria-hidden", "true");
+  icon.className = status === "loading"
+    ? "fa-solid fa-spinner animate-spin text-[#6938D3]"
+    : "fa-solid fa-circle-exclamation text-red-600";
+  container.append(icon, message);
+  plantsContainer.append(container);
+  document.getElementById("plants-count").innerText = "—";
+}
+
 export function renderPlants(plants, totalCount = plants.length) {
   plantsContainer.replaceChildren();
-  plants.forEach(createPlanteArticle);
+  if (plants.length === 0) {
+    createEmptyState();
+  } else {
+    plants.forEach(createPlanteArticle);
+  }
   document.getElementById("plants-count").innerText =
     `${totalCount} références`;
+}
+function createEmptyState() {
+  const container = document.createElement("div");
+  container.className =
+    "col-span-full flex flex-col items-center justify-center gap-3 py-16 text-center";
+
+  const icon = document.createElement("i");
+  icon.className = "fa-solid fa-seedling text-5xl text-[#6938D3]";
+  icon.setAttribute("aria-hidden", "true");
+
+  const title = document.createElement("h3");
+  title.className = "text-xl font-bold";
+  title.textContent = "Aucune plante trouvée";
+
+  const description = document.createElement("p");
+  description.className = "text-[#6D7394]";
+  description.textContent =
+    "Ajoutez une plante ou modifiez vos critères de recherche.";
+
+  container.append(icon, title, description);
+  plantsContainer.append(container);
 }
 
 export function getPlantFormData() {
   const plant = {
     id: document.getElementById("plant-id").value,
-    name: document.getElementById("plant-name").value,
-    scientificName: document.getElementById("scientific-name").value,
+    name: document.getElementById("plant-name").value.trim(),
+    scientificName: document.getElementById("scientific-name").value.trim(),
     category: document.getElementById("plant-category").value,
     exposition: document.getElementById("plant-exposition").value,
     watering: document.getElementById("plant-watering").value,
-    quantity: Number(document.getElementById("plant-quantity").value),
-    price: Number(document.getElementById("plant-price").value),
-    image: document.getElementById("plant-image").value,
+    quantity: document.getElementById("plant-quantity").valueAsNumber,
+    price: document.getElementById("plant-price").valueAsNumber,
+    image: document.getElementById("plant-image").value.trim(),
   };
 
   return plant;
 }
 
+export function showFieldError(field, message) {
+  const input = plantForm.elements[field];
+  if (!input) return;
+  const errorId = `${input.id}-error`;
+  let errorElement = document.getElementById(errorId);
+  if (!errorElement) {
+    errorElement = document.createElement("p");
+    errorElement.id = errorId;
+    errorElement.className = "text-red-600 text-xs mt-1";
+    errorElement.setAttribute("aria-live", "polite");
+    input.parentElement.append(errorElement);
+  }
+  errorElement.textContent = message || "";
+  input.classList.toggle("border-red-500", Boolean(message));
+  input.setAttribute("aria-invalid", String(Boolean(message)));
+  const descriptions = new Set((input.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean));
+  descriptions.add(errorId);
+  input.setAttribute("aria-describedby", [...descriptions].join(" "));
+}
+
+export function clearFormErrors() {
+  Array.from(plantForm.elements).forEach((input) => {
+    if (
+      input.name &&
+      input.id &&
+      ["text", "number", "url", "select-one"].includes(input.type)
+    ) {
+      showFieldError(input.name, null);
+    }
+  });
+}
 export function createCategoryOption(category) {
   const categoryOption = document.createElement("option");
 
@@ -258,8 +351,34 @@ export function updateWeatherDashboard(temp, weatherCode, wind, precip, humid) {
   humidityDescription.innerText = getConditionLabel(humidityConditions, humid);
 }
 
+export function setWeatherStatus(status, message = "") {
+  weatherStatus.replaceChildren();
+  weatherStatus.className = "flex items-center gap-2 text-sm py-3";
+  if (status === "success") {
+    weatherStatus.className = "text-sm";
+    return;
+  }
+  const icon = document.createElement("i");
+  icon.setAttribute("aria-hidden", "true");
+  if (status === "loading") {
+    icon.className = "fa-solid fa-spinner animate-spin text-[#6938D3]";
+  } else {
+    icon.className = "fa-solid fa-circle-exclamation text-red-600";
+
+    weatherStatus.classList.add("text-red-600");
+    temperature.innerText = "—";
+    weatherDescription.innerText = "Météo indisponible";
+    weatherIcon.className = "fa-solid fa-circle-question text-gray-400 text-5xl";
+    for (const node of [windSpeed, windSpeedDescription, precipitation, precipitationDescription, humidity, humidityDescription]) {
+      node.innerText = "—";
+    }
+    document.getElementById("weather-advice").innerText = "—";
+  }
+  weatherStatus.append(icon, message);
+}
+
 export function createPaginationButtons(totalPages, currentPage) {
-  paginationContainer.innerHTML = "";
+  paginationContainer.replaceChildren();
 
   for (let page = 1; page <= totalPages; page++) {
     const button = document.createElement("button");
