@@ -4,8 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FloraDesk — Gestion de Pépinière & Météo Agricole</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./assets/images/floradesk-logo.svg"
+    />
+    <meta
+      name="description"
+      content="FloraDesk est une application web de gestion de pépinière, de suivi des stocks et de consultation de la météo agricole."
+    />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
@@ -87,7 +96,7 @@
       >
         <div class="flex flex-col gap-4 w-full lg:max-w-[55%]">
           <p
-            class="flex items-center gap-4 text-sm font-semibold tracking-wide text-[#6D7394]"
+            class="flex items-center gap-4 text-sm font-semibold tracking-wide text-[#5B6180]"
           >
             VOTRE PÉPINIÈRE
             <span class="w-12 h-px bg-[#B9A5E8]" aria-hidden="true"></span>
@@ -95,7 +104,7 @@
           <h2 class="text-3xl md:text-4xl xl:text-5xl font-bold tracking-tight">
             Gérez, cultivez, progressez.
           </h2>
-          <p class="text-base lg:text-lg text-[#6D7394] max-w-lg">
+          <p class="text-base lg:text-lg text-[#5B6180] max-w-lg">
             Un espace intelligent pour votre inventaire et le suivi de vos
             plantes.
           </p>
@@ -272,21 +281,21 @@
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-wind w-5" aria-hidden="true"></i>
               <strong id="wind-speed" class="text-sm"> 12 km/h </strong>
-              <small id="wind-speed-description" class="text-[#6D7394]"
+              <small id="wind-speed-description" class="text-[#5B6180]"
                 >Vent</small
               >
             </div>
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-droplet w-5" aria-hidden="true"></i>
               <strong id="precipitation" class="text-sm"> 0 mm </strong>
-              <small id="precipitation-description" class="text-[#6D7394]"
+              <small id="precipitation-description" class="text-[#5B6180]"
                 >Précipitations</small
               >
             </div>
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-droplet w-5" aria-hidden="true"></i>
               <strong id="humidity" class="text-sm"> 46 % </strong>
-              <small id="humidity-description" class="text-[#6D7394]"
+              <small id="humidity-description" class="text-[#5B6180]"
                 >Humidité</small
               >
             </div>
@@ -313,14 +322,14 @@
       <section id="inventory" class="mt-8 flex flex-col gap-5">
         <header class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-2xl md:text-3xl font-bold">Inventaire des plantes</h2>
-          <p id="plants-count" class="text-sm text-[#6D7394]">120 références</p>
+          <p id="plants-count" class="text-sm text-[#5B6180]">120 références</p>
         </header>
         <div class="flex flex-col xl:flex-row xl:items-center gap-4">
           <div
             class="flex items-center gap-3 bg-white border border-[#E5DFF5] rounded-2xl px-4 py-3 w-full xl:w-64 shrink-0"
           >
             <i
-              class="fa-solid fa-magnifying-glass text-[#6D7394]"
+              class="fa-solid fa-magnifying-glass text-[#5B6180]"
               aria-hidden="true"
             ></i>
             <input
@@ -383,17 +392,17 @@
               </div>
               <div>
                 <h3 class="text-lg font-bold">Monstera Deliciosa</h3>
-                <p class="text-sm italic text-[#6D7394]">Monstera deliciosa</p>
+                <p class="text-sm italic text-[#5B6180]">Monstera deliciosa</p>
               </div>
               <div class="flex flex-wrap items-center gap-4 text-sm">
-                <span class="flex items-center gap-2 text-[#6D7394]">
+                <span class="flex items-center gap-2 text-[#5B6180]">
                   <i
                     class="fa-solid fa-sun text-yellow-500"
                     aria-hidden="true"
                   ></i>
                   Mi-ombre
                 </span>
-                <span class="flex items-center gap-2 text-[#6D7394]">
+                <span class="flex items-center gap-2 text-[#5B6180]">
                   <i
                     class="fa-solid fa-droplet text-blue-500"
                     aria-hidden="true"
@@ -405,11 +414,11 @@
                 class="flex flex-wrap items-center justify-between gap-2 border-t border-[#EEEBF5] pt-4 mt-auto"
               >
                 <div>
-                  <p class="text-xs text-[#6D7394]">Prix unitaire</p>
+                  <p class="text-xs text-[#5B6180]">Prix unitaire</p>
                   <p class="text-xl font-bold text-[#6938D3]">69,50 DH</p>
                 </div>
                 <div>
-                  <p class="text-xs text-[#6D7394]">Quantité</p>
+                  <p class="text-xs text-[#5B6180]">Quantité</p>
                   <p class="font-bold">30 unités</p>
                 </div>
               </div>
@@ -454,7 +463,7 @@
               <h2 id="modal-title" class="text-2xl font-bold">
                 Ajouter une plante
               </h2>
-              <p class="text-sm text-[#6D7394] mt-2">
+              <p class="text-sm text-[#5B6180] mt-2">
                 Renseignez les informations de votre plante.
               </p>
             </div>
@@ -462,7 +471,7 @@
               id="close-modal-btn"
               type="button"
               aria-label="Fermer le formulaire"
-              class="text-[#6D7394] hover:text-red-600 text-xl"
+              class="text-[#5B6180] hover:text-red-600 text-xl"
             >
               <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
@@ -590,7 +599,7 @@
               <button
                 id="cancel-form-btn"
                 type="button"
-                class="border border-[#E5DFF5] text-[#6D7394] rounded-xl px-6 py-3 font-medium hover:bg-[#F8F7FC]"
+                class="border border-[#E5DFF5] text-[#5B6180] rounded-xl px-6 py-3 font-medium hover:bg-[#F8F7FC]"
               >
                 Annuler
               </button>
