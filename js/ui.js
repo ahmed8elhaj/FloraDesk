@@ -24,7 +24,7 @@ const humidity = document.getElementById("humidity");
 const humidityDescription = document.getElementById("humidity-description");
 
 const defaultCategoryStyle =
-  "bg-white text-[#6D7394] border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#6938D3] hover:text-white";
+  "bg-white text-[#5B6180] border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#6938D3] hover:text-white";
 const activeCategoryStyle =
   "bg-[#6938D3] text-white border border-[#6938D3] rounded-full px-4 py-2 text-sm";
 export const paginationContainer = document.getElementById(
@@ -106,13 +106,13 @@ export function createPlanteArticle(element) {
   plantName.className = "text-lg font-bold";
   plantName.innerText = element.name;
   const scientificName = document.createElement("p");
-  scientificName.className = "text-sm italic text-[#6D7394]";
+  scientificName.className = "text-sm italic text-[#5B6180]";
   scientificName.innerText = element.scientificName;
   plantNames.append(plantName, scientificName);
   const plantCare = document.createElement("div");
   plantCare.className = "flex flex-wrap items-center gap-4 text-sm";
   const exposition = document.createElement("span");
-  exposition.className = "flex items-center gap-2 text-[#6D7394]";
+  exposition.className = "flex items-center gap-2 text-[#5B6180]";
   const expositionIcon = document.createElement("i");
   expositionIcon.setAttribute("aria-hidden", "true");
   if (element.exposition === "Plein soleil") {
@@ -126,7 +126,7 @@ export function createPlanteArticle(element) {
   }
   exposition.append(expositionIcon, element.exposition);
   const watering = document.createElement("span");
-  watering.className = "flex items-center gap-2 text-[#6D7394]";
+  watering.className = "flex items-center gap-2 text-[#5B6180]";
   const wateringIcon = document.createElement("i");
   wateringIcon.setAttribute("aria-hidden", "true");
   if (element.watering === "Faible") {
@@ -145,7 +145,7 @@ export function createPlanteArticle(element) {
     "flex flex-wrap items-center justify-between gap-2 border-t border-[#EEEBF5] pt-4 mt-auto";
   const priceContainer = document.createElement("div");
   const priceLabel = document.createElement("p");
-  priceLabel.className = "text-xs text-[#6D7394]";
+  priceLabel.className = "text-xs text-[#5B6180]";
   priceLabel.innerText = "Prix unitaire";
   const priceValue = document.createElement("p");
   priceValue.className = "text-xl font-bold text-[#6938D3]";
@@ -153,7 +153,7 @@ export function createPlanteArticle(element) {
   priceContainer.append(priceLabel, priceValue);
   const quantityContainer = document.createElement("div");
   const quantityLabel = document.createElement("p");
-  quantityLabel.className = "text-xs text-[#6D7394]";
+  quantityLabel.className = "text-xs text-[#5B6180]";
   quantityLabel.innerText = "Quantité";
   const quantityValue = document.createElement("p");
   quantityValue.className = "font-bold";
@@ -256,7 +256,7 @@ function createEmptyState() {
   title.textContent = "Aucune plante trouvée";
 
   const description = document.createElement("p");
-  description.className = "text-[#6D7394]";
+  description.className = "text-[#5B6180]";
   description.textContent =
     "Ajoutez une plante ou modifiez vos critères de recherche.";
 
@@ -394,7 +394,7 @@ export function createPaginationButtons(totalPages, currentPage) {
       button.setAttribute("aria-current", "page");
     } else {
       button.className =
-        "bg-white text-[#6D7394] border border-[#E5DFF5] rounded-xl w-10 h-10 hover:bg-[#6938D3] hover:text-white";
+        "bg-white text-[#5B6180] border border-[#E5DFF5] rounded-xl w-10 h-10 hover:bg-[#6938D3] hover:text-white";
     }
 
     paginationContainer.append(button);
