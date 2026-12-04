@@ -29,21 +29,21 @@ export const weatherConditions = {
   99: ["Orage avec grêle", "fa-cloud-bolt", "text-purple-700"],
 };
 
-export const windConditions = {
-  0: "Calme",
-  1: "Très légère brise",
-  6: "Légère brise",
-  12: "Petite brise",
-  20: "Jolie brise",
-  29: "Bonne brise",
-  39: "Vent frais",
-  50: "Grand frais",
-  62: "Coup de vent",
-  75: "Fort coup de vent",
-  89: "Tempête",
-  103: "Violente tempête",
-  118: "Ouragan",
-};
+export const windConditions = [
+  [0, "Calme"],
+  [1, "Très légère brise"],
+  [6, "Légère brise"],
+  [12, "Petite brise"],
+  [20, "Jolie brise"],
+  [29, "Bonne brise"],
+  [39, "Vent frais"],
+  [50, "Grand frais"],
+  [62, "Coup de vent"],
+  [75, "Fort coup de vent"],
+  [89, "Tempête"],
+  [103, "Violente tempête"],
+  [118, "Ouragan"],
+];
 
 export const precipitationConditions = [
   [0, "Aucune précipitation"],
@@ -54,14 +54,14 @@ export const precipitationConditions = [
   [10, "Très fortes précipitations"],
 ];
 
-export const humidityConditions = {
-  0: "Très faible",
-  30: "Faible",
-  40: "Modérée",
-  60: "Élevée",
-  80: "Très élevée",
-  100: "Saturation",
-};
+export const humidityConditions = [
+  [0, "Très faible"],
+  [30, "Faible"],
+  [40, "Modérée"],
+  [60, "Élevée"],
+  [80, "Très élevée"],
+  [100, "Saturation"],
+];
 
 export const agriculturalAdvice = {
   frost: "Protégez les plantes contre le gel.",

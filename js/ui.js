@@ -27,6 +27,9 @@ const defaultCategoryStyle =
   "bg-white text-[#6D7394] border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#6938D3] hover:text-white";
 const activeCategoryStyle =
   "bg-[#6938D3] text-white border border-[#6938D3] rounded-full px-4 py-2 text-sm";
+export const paginationContainer = document.getElementById(
+  "pagination-container",
+);
 
 export function setActiveCategory(button) {
   categoryFilters.querySelectorAll("button").forEach((element) => {
@@ -192,11 +195,11 @@ export function prepareEditPlant(plant) {
   openPlantForm();
 }
 
-export function renderPlants(plants) {
+export function renderPlants(plants, totalCount = plants.length) {
   plantsContainer.replaceChildren();
   plants.forEach(createPlanteArticle);
   document.getElementById("plants-count").innerText =
-    `${plants.length} références`;
+    `${totalCount} références`;
 }
 
 export function getPlantFormData() {
@@ -253,4 +256,28 @@ export function updateWeatherDashboard(temp, weatherCode, wind, precip, humid) {
   );
   humidity.innerText = `${humid} %`;
   humidityDescription.innerText = getConditionLabel(humidityConditions, humid);
+}
+
+export function createPaginationButtons(totalPages, currentPage) {
+  paginationContainer.innerHTML = "";
+
+  for (let page = 1; page <= totalPages; page++) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.innerText = page;
+    button.dataset.page = page;
+
+    if (page === currentPage) {
+      button.className =
+        "bg-[#6938D3] text-white border border-[#6938D3] rounded-xl w-10 h-10";
+
+      button.setAttribute("aria-current", "page");
+    } else {
+      button.className =
+        "bg-white text-[#6D7394] border border-[#E5DFF5] rounded-xl w-10 h-10 hover:bg-[#6938D3] hover:text-white";
+    }
+
+    paginationContainer.append(button);
+  }
 }

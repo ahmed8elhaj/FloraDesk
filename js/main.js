@@ -10,6 +10,8 @@ import {
   renderPlants,
   setActiveCategory,
   updateWeatherDashboard,
+  paginationContainer,
+  createPaginationButtons,
 } from "./ui.js";
 import { getPlants } from "./plants-api.js";
 import { readFromLS, PLANTS_KEY } from "./storage.js";
@@ -18,6 +20,7 @@ import { addPlant, editPlant, deletePlant, findPlant } from "./plants.js";
 import { updateDashboard, updateConseilAgricole } from "./dashboard.js";
 import { getGeocoding, getWeather } from "./weather-api.js";
 import { searchPlant, filtreByCategory, sortPlants } from "./filters.js";
+import { getTotalPages, paginatePlants } from "./pagination.js";
 
 const addPlantBtn = document.getElementById("add-plant-btn");
 const closeModalBtn = document.getElementById("close-modal-btn");
@@ -27,6 +30,8 @@ const searchInput = document.getElementById("search-input");
 const categoryFilters = document.getElementById("category-filters");
 const sortSelect = document.getElementById("sort-select");
 let selectedCategory = "all";
+let currentPage = 1;
+const plantsPerPage = 12;
 
 function createCategory() {
   const plants = readFromLS(PLANTS_KEY);
@@ -38,12 +43,17 @@ function createCategory() {
 }
 
 function applyFilters() {
-  const searchValue = searchInput.value.trim().toLowerCase();
   let plants = readFromLS(PLANTS_KEY);
+  const searchValue = searchInput.value.trim().toLowerCase();
+  const sortValue = sortSelect.value;
   plants = searchPlant(plants, searchValue);
   plants = filtreByCategory(plants, selectedCategory);
-  plants = sortPlants(plants, sortSelect.value);
-  renderPlants(plants);
+  plants = sortPlants(plants, sortValue);
+  const totalPages = getTotalPages(plants, plantsPerPage);
+  currentPage = Math.min(currentPage, Math.max(1, totalPages));
+  const paginatedPlants = paginatePlants(plants, currentPage, plantsPerPage);
+  renderPlants(paginatedPlants, plants.length);
+  createPaginationButtons(totalPages, currentPage);
 }
 
 function mainRender() {
@@ -104,6 +114,7 @@ function handleCategoryClick(event) {
   if (!button || !categoryFilters.contains(button)) return;
   setActiveCategory(button);
   selectedCategory = button.dataset.category;
+  currentPage = 1;
   applyFilters();
 }
 
@@ -135,6 +146,10 @@ async function handleWeatherChange(event) {
   );
   updateConseilAgricole(temperature_2m, wind_speed_10m, precipitation);
 }
+function resetPagination() {
+  currentPage = 1;
+  applyFilters();
+}
 
 addPlantBtn.addEventListener("click", handleAddClick);
 closeModalBtn.addEventListener("click", closePlantForm);
@@ -142,9 +157,16 @@ cancelFormBtn.addEventListener("click", closePlantForm);
 plantForm.addEventListener("submit", handleFormSubmit);
 plantsContainer.addEventListener("click", handlePlantAction);
 categoryFilters.addEventListener("click", handleCategoryClick);
-searchInput.addEventListener("input", applyFilters);
-sortSelect.addEventListener("change", applyFilters);
+searchInput.addEventListener("input", resetPagination);
+sortSelect.addEventListener("change", resetPagination);
 weatherCity.addEventListener("change", handleWeatherChange);
+
+paginationContainer.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-page]");
+  if (!button || !paginationContainer.contains(button)) return;
+  currentPage = Number(button.dataset.page);
+  applyFilters();
+});
 
 await getPlants();
 createCategory();
