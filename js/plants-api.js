@@ -1,6 +1,9 @@
-import { saveToLS, PLANTS_KEY } from "./storage.js";
+import { saveToLS, readFromLS, PLANTS_KEY } from "./storage.js";
 export async function getPlants() {
-  if (localStorage.getItem(PLANTS_KEY) !== null) return;
+  if (localStorage.getItem(PLANTS_KEY) !== null) {
+    readFromLS(PLANTS_KEY);
+    return;
+  }
   const response = await fetch("./data/plants.json");
 
   if (!response.ok) {
@@ -9,5 +12,6 @@ export async function getPlants() {
   const data = await response.json();
 
   const plants = data.plants;
+  if (!Array.isArray(plants)) throw new Error("Format JSON invalide.");
   saveToLS(PLANTS_KEY, plants);
 }

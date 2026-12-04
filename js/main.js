@@ -12,10 +12,14 @@ import {
   updateWeatherDashboard,
   paginationContainer,
   createPaginationButtons,
+  setWeatherStatus,
+  showFieldError,
+  clearFormErrors,
+  setInventoryStatus,
 } from "./ui.js";
 import { getPlants } from "./plants-api.js";
 import { readFromLS, PLANTS_KEY } from "./storage.js";
-import { validatePlant } from "./validation.js";
+import { validatePlant, validateField } from "./validation.js";
 import { addPlant, editPlant, deletePlant, findPlant } from "./plants.js";
 import { updateDashboard, updateConseilAgricole } from "./dashboard.js";
 import { getGeocoding, getWeather } from "./weather-api.js";
@@ -36,6 +40,14 @@ const plantsPerPage = 12;
 function createCategory() {
   const plants = readFromLS(PLANTS_KEY);
   const categories = [...new Set(plants.map((plant) => plant.category))];
+  if (categories.length === 0) {
+    categories.push(
+      "Plante d’intérieur",
+      "Aromatique",
+      "Arbre fruitier",
+      "Succulente",
+    );
+  }
   categories.forEach((category) => {
     createCategoryButton(category);
     createCategoryOption(category);
@@ -64,24 +76,48 @@ function mainRender() {
 function handleAddClick() {
   plantForm.reset();
   document.getElementById("plant-id").value = "";
+  clearFormErrors();
   openPlantForm();
+}
+
+function handleFieldValidation(event) {
+  const field = event.target.name;
+  if (!field || field === "id") return;
+  const plant = getPlantFormData();
+  if (!Object.hasOwn(plant, field)) return;
+  const error = validateField(field, plant[field]);
+  showFieldError(field, error);
 }
 
 function handleFormSubmit(event) {
   event.preventDefault();
   const plant = getPlantFormData();
-  const error = validatePlant(plant);
-  if (error !== null) {
-    Swal.fire({ icon: "error", title: "Données invalides", text: error });
+  const errors = validatePlant(plant);
+  clearFormErrors();
+  if (Object.keys(errors).length > 0) {
+    Object.entries(errors).forEach(([field, message]) => {
+      showFieldError(field, message);
+    });
+    plantForm.elements[Object.keys(errors)[0]]?.focus();
     return;
   }
-  if (plant.id) {
-    editPlant(plant);
-  } else {
-    addPlant(plant);
+  try {
+    if (plant.id) {
+      editPlant(plant);
+    } else {
+      addPlant(plant);
+    }
+  } catch (error) {
+    Swal.fire({
+      icon: "error",
+      title: "Enregistrement impossible",
+      text: error.message,
+    });
+    return;
   }
   mainRender();
   plantForm.reset();
+  clearFormErrors();
   closePlantForm();
 }
 
@@ -103,13 +139,22 @@ async function handlePlantAction(event) {
       cancelButtonText: "Annuler",
     });
     if (result.isConfirmed) {
-      deletePlant(id);
-      mainRender();
+      try {
+        deletePlant(id);
+        mainRender();
+      } catch (error) {
+        Swal.fire({
+          icon: "error",
+          title: "Suppression impossible",
+          text: error.message,
+        });
+      }
     }
   }
 }
 
 function handleCategoryClick(event) {
+  if (searchInput.disabled) return;
   const button = event.target.closest("button[data-category]");
   if (!button || !categoryFilters.contains(button)) return;
   setActiveCategory(button);
@@ -119,33 +164,44 @@ function handleCategoryClick(event) {
 }
 
 async function handleWeatherChange(event) {
-  const data = await getGeocoding(event.target.value);
-  if (!data.results || data.results.length === 0) {
-    Swal.fire({
-      icon: "error",
-      title: "Ville introuvable",
-      text: "Veuillez sélectionner une autre ville.",
-    });
-    return;
+  const city = event.target.value;
+  setWeatherStatus("loading", "Chargement de la météo...");
+  weatherCity.disabled = true;
+  try {
+    const data = await getGeocoding(city);
+    if (!data.results?.length) {
+      throw new Error("Ville introuvable.");
+    }
+    const { latitude, longitude } = data.results[0];
+    const weather = await getWeather(latitude, longitude);
+    const {
+      temperature_2m,
+      weather_code,
+      wind_speed_10m,
+      precipitation,
+      relative_humidity_2m,
+    } = weather.current;
+    updateWeatherDashboard(
+      temperature_2m,
+      weather_code,
+      wind_speed_10m,
+      precipitation,
+      relative_humidity_2m,
+    );
+    updateConseilAgricole(temperature_2m, wind_speed_10m, precipitation);
+    setWeatherStatus("success");
+  } catch (error) {
+    setWeatherStatus(
+      "error",
+      error.message === "Ville introuvable."
+        ? error.message
+        : "Impossible de charger la météo. Vérifiez votre connexion.",
+    );
+  } finally {
+    weatherCity.disabled = false;
   }
-  const { latitude, longitude } = data.results[0];
-  const weather = await getWeather(latitude, longitude);
-  const {
-    temperature_2m,
-    weather_code,
-    wind_speed_10m,
-    precipitation,
-    relative_humidity_2m,
-  } = weather.current;
-  updateWeatherDashboard(
-    temperature_2m,
-    weather_code,
-    wind_speed_10m,
-    precipitation,
-    relative_humidity_2m,
-  );
-  updateConseilAgricole(temperature_2m, wind_speed_10m, precipitation);
 }
+
 function resetPagination() {
   currentPage = 1;
   applyFilters();
@@ -161,6 +217,10 @@ searchInput.addEventListener("input", resetPagination);
 sortSelect.addEventListener("change", resetPagination);
 weatherCity.addEventListener("change", handleWeatherChange);
 
+plantForm.noValidate = true;
+plantForm.addEventListener("input", handleFieldValidation);
+plantForm.addEventListener("change", handleFieldValidation);
+
 paginationContainer.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-page]");
   if (!button || !paginationContainer.contains(button)) return;
@@ -168,6 +228,25 @@ paginationContainer.addEventListener("click", (event) => {
   applyFilters();
 });
 
-await getPlants();
-createCategory();
-mainRender();
+async function init() {
+  addPlantBtn.disabled = true;
+  searchInput.disabled = true;
+  sortSelect.disabled = true;
+  setInventoryStatus("loading", "Chargement des plantes...");
+  try {
+    await getPlants();
+    createCategory();
+    mainRender();
+    addPlantBtn.disabled = false;
+    searchInput.disabled = false;
+    sortSelect.disabled = false;
+  } catch (error) {
+    console.error("Initialisation :", error);
+    setInventoryStatus(
+      "error",
+      "Impossible de charger les plantes. Rechargez la page.",
+    );
+  }
+}
+
+init();
