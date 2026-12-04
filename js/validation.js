@@ -1,8 +1,3 @@
-import { saveToLS, readFromLS, PLANTS_KEY } from "./storage.js";
-import{createPlantes}from './main.js'
-
-
-
 export function validatePlant(plant) {
   const nameRegex = /^[\p{L}][\p{L} '-]{1,59}$/u;
 
@@ -48,20 +43,4 @@ export function validatePlant(plant) {
     return "L'URL de l'image est invalide.";
   }
   return null;
-}
-
-export function isPlantExists(plant) {
-  const plants = readFromLS(PLANTS_KEY);
-const existingPlant = plants.find((element) => {
-  return (element.name.trim().toLowerCase() ===plant.name.trim().toLowerCase()
-  );
-});
-  if (existingPlant === undefined) {
-    plant.id = crypto.randomUUID();
-    plants.push(plant);
-  } else {
-    existingPlant.quantity = existingPlant.quantity + plant.quantity;
-  }
-  saveToLS(PLANTS_KEY, plants);
-  createPlantes();
 }

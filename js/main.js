@@ -1,105 +1,88 @@
 import {
   createCategoryButton,
-  createPlanteArticle,
+  createCategoryOption,
   plantsContainer,
+  plantForm,
+  openPlantForm,
+  closePlantForm,
+  getPlantFormData,
+  prepareEditPlant,
+  renderPlants,
+  setActiveCategory,
+  updateWeatherDashboard,
 } from "./ui.js";
 import { getPlants } from "./plants-api.js";
 import { readFromLS, PLANTS_KEY } from "./storage.js";
-import { openPlantForm, closePlantForm } from "./ui.js";
-import { getPlantFormData } from "./ui.js";
-import { validatePlant, isPlantExists } from "./validation.js";
-import { createCategoryOption } from "./ui.js";
-import {
-  updateDashboard,
-  updateConseilAgricole,
-  deletePlant,
-  prepareEditPlant,
-  editPlant,
-} from "./dashboard.js";
+import { validatePlant } from "./validation.js";
+import { addPlant, editPlant, deletePlant, findPlant } from "./plants.js";
+import { updateDashboard, updateConseilAgricole } from "./dashboard.js";
 import { getGeocoding, getWeather } from "./weather-api.js";
-import { updateWeatherDashboard } from "./ui.js";
-import { searchPlant, filtreByCategory,sortPlants } from "./filters.js";
+import { searchPlant, filtreByCategory, sortPlants } from "./filters.js";
 
-let selectedCategory = "all"
 const addPlantBtn = document.getElementById("add-plant-btn");
 const closeModalBtn = document.getElementById("close-modal-btn");
 const cancelFormBtn = document.getElementById("cancel-form-btn");
-export const plantForm = document.getElementById("plant-form");
-
 const weatherCity = document.getElementById("weather-city");
 const searchInput = document.getElementById("search-input");
-
 const categoryFilters = document.getElementById("category-filters");
-const plantsCount = document.getElementById("plants-count");
 const sortSelect = document.getElementById("sort-select");
+let selectedCategory = "all";
 
-addPlantBtn.addEventListener("click", () => {
+function createCategory() {
+  const plants = readFromLS(PLANTS_KEY);
+  const categories = [...new Set(plants.map((plant) => plant.category))];
+  categories.forEach((category) => {
+    createCategoryButton(category);
+    createCategoryOption(category);
+  });
+}
+
+function applyFilters() {
+  const searchValue = searchInput.value.trim().toLowerCase();
+  let plants = readFromLS(PLANTS_KEY);
+  plants = searchPlant(plants, searchValue);
+  plants = filtreByCategory(plants, selectedCategory);
+  plants = sortPlants(plants, sortSelect.value);
+  renderPlants(plants);
+}
+
+function mainRender() {
+  applyFilters();
+  updateDashboard();
+}
+
+function handleAddClick() {
   plantForm.reset();
   document.getElementById("plant-id").value = "";
   openPlantForm();
-});
-closeModalBtn.addEventListener("click", closePlantForm);
-cancelFormBtn.addEventListener("click", closePlantForm);
+}
 
-plantForm.addEventListener("submit", (event) => {
+function handleFormSubmit(event) {
   event.preventDefault();
-  const newPlant = getPlantFormData();
-  const error = validatePlant(newPlant);
+  const plant = getPlantFormData();
+  const error = validatePlant(plant);
   if (error !== null) {
-    Swal.fire({
-      icon: "error",
-      title: "Données invalides",
-      text: error,
-    });
+    Swal.fire({ icon: "error", title: "Données invalides", text: error });
     return;
   }
-  if (newPlant.id) {
-    editPlant(newPlant);
-    createPlantes();
+  if (plant.id) {
+    editPlant(plant);
   } else {
-    isPlantExists(newPlant);
+    addPlant(plant);
   }
+  mainRender();
   plantForm.reset();
   closePlantForm();
-});
-
-weatherCity.addEventListener("change", async (event) => {
-  let data = await getGeocoding(event.target.value);
-  if (!data.results || data.results.length === 0) {
-  Swal.fire({
-    icon: "error",
-    title: "Ville introuvable",
-    text: "Veuillez sélectionner une autre ville.",
-  });
-  return;
 }
-  let latitude = data.results[0].latitude;
-  let longitude = data.results[0].longitude;
-  let weather = await getWeather(latitude, longitude);
-  updateWeatherDashboard(
-    weather.current.temperature_2m,
-    weather.current.weather_code,
-    weather.current.wind_speed_10m,
-    weather.current.precipitation,
-    weather.current.relative_humidity_2m,
-  );
-  updateConseilAgricole(
-    weather.current.temperature_2m,
-    weather.current.wind_speed_10m,
-    weather.current.precipitation,
-  );
-});
 
-plantsContainer.addEventListener("click", (event) => {
-  const deleteBtn = event.target.closest("button[data-action=delete]");
-  const editBtn = event.target.closest("button[data-action=edit]");
-  if (
-    (!deleteBtn || !plantsContainer.contains(deleteBtn)) &&
-    (!editBtn || !plantsContainer.contains(editBtn))
-  )
-    return;
-  if (deleteBtn) {
-    Swal.fire({
+async function handlePlantAction(event) {
+  const button = event.target.closest("button[data-action]");
+  if (!button || !plantsContainer.contains(button)) return;
+  const { action, id } = button.dataset;
+  if (action === "edit") {
+    prepareEditPlant(findPlant(id));
+  } else if (action === "delete") {
+    const result = await Swal.fire({
       title: "Êtes-vous sûr ?",
       text: "Cette action est irréversible !",
       icon: "warning",
@@ -108,77 +91,61 @@ plantsContainer.addEventListener("click", (event) => {
       cancelButtonColor: "#6b7280",
       confirmButtonText: "Oui, supprimer",
       cancelButtonText: "Annuler",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        const plantId = deleteBtn.dataset.id;
-        deletePlant(plantId);
-        createPlantes();
-      }
     });
-  } else if (editBtn) {
-    const plantId = editBtn.dataset.id;
-    prepareEditPlant(plantId);
+    if (result.isConfirmed) {
+      deletePlant(id);
+      mainRender();
+    }
   }
-});
+}
 
-searchInput.addEventListener("input", applyFilters);
-
-categoryFilters.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
+function handleCategoryClick(event) {
+  const button = event.target.closest("button[data-category]");
   if (!button || !categoryFilters.contains(button)) return;
-  const buttons = categoryFilters.querySelectorAll("button");
-  buttons.forEach((element) => {
-    element.className =
-      "bg-white text-[#6D7394] border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#6938D3] hover:text-white";
-    element.setAttribute("aria-pressed", "false");
-  });
-  button.className =
-    "bg-[#6938D3] text-white border border-[#6938D3] rounded-full px-4 py-2 text-sm";
-  button.setAttribute("aria-pressed", "true");
+  setActiveCategory(button);
   selectedCategory = button.dataset.category;
   applyFilters();
-});
+}
 
-sortSelect.addEventListener("change", applyFilters);
-
-
-function createCategory() {
-  const plants = readFromLS(PLANTS_KEY);
-  const categories = [];
-  plants.forEach((element) => {
-    const exists = categories.some((c) => {
-      return c === element.category;
+async function handleWeatherChange(event) {
+  const data = await getGeocoding(event.target.value);
+  if (!data.results || data.results.length === 0) {
+    Swal.fire({
+      icon: "error",
+      title: "Ville introuvable",
+      text: "Veuillez sélectionner une autre ville.",
     });
-
-    if (exists) return;
-
-    categories.push(element.category);
-  });
-
-  categories.forEach((element) => {
-    createCategoryButton(element);
-    createCategoryOption(element);
-  });
+    return;
+  }
+  const { latitude, longitude } = data.results[0];
+  const weather = await getWeather(latitude, longitude);
+  const {
+    temperature_2m,
+    weather_code,
+    wind_speed_10m,
+    precipitation,
+    relative_humidity_2m,
+  } = weather.current;
+  updateWeatherDashboard(
+    temperature_2m,
+    weather_code,
+    wind_speed_10m,
+    precipitation,
+    relative_humidity_2m,
+  );
+  updateConseilAgricole(temperature_2m, wind_speed_10m, precipitation);
 }
-export function createPlantes() {
-  applyFilters();
-  updateDashboard();
-}
 
-function applyFilters() {
-  let plants = readFromLS(PLANTS_KEY);
-  let searchValue = searchInput.value.trim().toLowerCase();
-  let sortValue = sortSelect.value;
-  plants = searchPlant(plants, searchValue);
-  plants = filtreByCategory(plants, selectedCategory);
-  plants = sortPlants(plants, sortValue);
-  plantsContainer.innerHTML = "";
-  plants.forEach((element) => {
-    createPlanteArticle(element);
-  });
-  plantsCount.innerText = plants.length + " références";
-}
+addPlantBtn.addEventListener("click", handleAddClick);
+closeModalBtn.addEventListener("click", closePlantForm);
+cancelFormBtn.addEventListener("click", closePlantForm);
+plantForm.addEventListener("submit", handleFormSubmit);
+plantsContainer.addEventListener("click", handlePlantAction);
+categoryFilters.addEventListener("click", handleCategoryClick);
+searchInput.addEventListener("input", applyFilters);
+sortSelect.addEventListener("change", applyFilters);
+weatherCity.addEventListener("change", handleWeatherChange);
 
 await getPlants();
 createCategory();
-createPlantes();
+mainRender();

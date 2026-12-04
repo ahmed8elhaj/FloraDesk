@@ -7,6 +7,7 @@ import {
 
 const categoryFilters = document.getElementById("category-filters");
 export const plantsContainer = document.getElementById("plants-container");
+export const plantForm = document.getElementById("plant-form");
 const plantModal = document.getElementById("plant-modal");
 const plantCategory = document.getElementById("plant-category");
 
@@ -22,12 +23,27 @@ const precipitationDescription = document.getElementById(
 const humidity = document.getElementById("humidity");
 const humidityDescription = document.getElementById("humidity-description");
 
+const defaultCategoryStyle =
+  "bg-white text-[#6D7394] border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#6938D3] hover:text-white";
+const activeCategoryStyle =
+  "bg-[#6938D3] text-white border border-[#6938D3] rounded-full px-4 py-2 text-sm";
+
+export function setActiveCategory(button) {
+  categoryFilters.querySelectorAll("button").forEach((element) => {
+    element.className = defaultCategoryStyle;
+    element.setAttribute("aria-pressed", "false");
+  });
+  button.className = activeCategoryStyle;
+  button.setAttribute("aria-pressed", "true");
+}
+
 export function createCategoryButton(element) {
   const categoryButton = document.createElement("button");
   categoryButton.dataset.category = element;
   categoryButton.innerText = element;
-  categoryButton.className =
-    "bg-white text-[#6D7394] border border-[#E5DFF5] rounded-full px-4 py-2 text-sm hover:bg-[#6938d3] hover:text-white";
+  categoryButton.type = "button";
+  categoryButton.className = defaultCategoryStyle;
+  categoryButton.setAttribute("aria-pressed", "false");
   categoryFilters.append(categoryButton);
 }
 
@@ -166,6 +182,23 @@ export function closePlantForm() {
   plantModal.classList.add("hidden");
 }
 
+export function prepareEditPlant(plant) {
+  if (!plant) return;
+  Object.entries(plant).forEach(([key, value]) => {
+    if (plantForm.elements[key]) {
+      plantForm.elements[key].value = value;
+    }
+  });
+  openPlantForm();
+}
+
+export function renderPlants(plants) {
+  plantsContainer.replaceChildren();
+  plants.forEach(createPlanteArticle);
+  document.getElementById("plants-count").innerText =
+    `${plants.length} références`;
+}
+
 export function getPlantFormData() {
   const plant = {
     id: document.getElementById("plant-id").value,
@@ -191,58 +224,33 @@ export function createCategoryOption(category) {
   plantCategory.append(categoryOption);
 }
 
-export function updateWeatherDashboard(temp, WeatherCode, wind, precip, humid) {
-  temperature.innerHTML = "";
-  weatherIcon.innerHTML = "";
-  weatherDescription.innerHTML = "";
-
+export function getConditionLabel(conditions, value) {
+  let label = conditions[0][1];
+  for (const [key, description] of conditions) {
+    if (value >= key) {
+      label = description;
+    } else {
+      break;
+    }
+  }
+  return label;
+}
+export function updateWeatherDashboard(temp, weatherCode, wind, precip, humid) {
   temperature.innerText = `${temp} °C`;
-
-  const condition = weatherConditions[WeatherCode] || [
+  const condition = weatherConditions[weatherCode] || [
     "Météo inconnue",
     "fa-circle-question",
     "text-gray-400",
   ];
   weatherIcon.className = `fa-solid ${condition[1]} ${condition[2]} text-5xl`;
   weatherDescription.innerText = condition[0];
-
-  windSpeed.innerHTML = "";
-  windSpeedDescription.innerHTML = "";
   windSpeed.innerText = `${wind} km/h`;
-
-  let description = "Calme";
-  for (const key in windConditions) {
-    if (wind >= Number(key)) {
-      description = windConditions[key];
-    }
-  }
-  windSpeedDescription.innerText = description;
-
-  precipitation.innerHTML = "";
-  precipitationDescription.innerHTML = "";
+  windSpeedDescription.innerText = getConditionLabel(windConditions, wind);
   precipitation.innerText = `${precip} mm`;
-
-  let perciptionDescription = "Aucune précipitation";
-  const keys = Object.keys(precipitationConditions)
-    .map(Number)
-    .sort((a, b) => a - b);
-  for (const key of keys) {
-    if (precip >= key) {
-      perciptionDescription = precipitationConditions[key];
-    }
-  }
-  precipitationDescription.innerText = perciptionDescription;
-  precipitationDescription.innerText = perciptionDescription;
-
-  humidity.innerHTML = "";
-  humidityDescription.innerHTML = "";
-
+  precipitationDescription.innerText = getConditionLabel(
+    precipitationConditions,
+    precip,
+  );
   humidity.innerText = `${humid} %`;
-  let humidityDescrip = "Très faible";
-  for (const key in humidityConditions) {
-    if (humid >= Number(key)) {
-      humidityDescrip = humidityConditions[key];
-    }
-  }
-  humidityDescription.innerText = humidityDescrip;
+  humidityDescription.innerText = getConditionLabel(humidityConditions, humid);
 }

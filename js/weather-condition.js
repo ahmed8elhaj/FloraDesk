@@ -45,14 +45,14 @@ export const windConditions = {
   118: "Ouragan",
 };
 
-export const precipitationConditions = {
-  0: "Aucune précipitation",
-  0.1: "Très faibles précipitations",
-  0.5: "Faibles précipitations",
-  2: "Précipitations modérées",
-  5: "Fortes précipitations",
-  10: "Très fortes précipitations",
-};
+export const precipitationConditions = [
+  [0, "Aucune précipitation"],
+  [0.1, "Très faibles précipitations"],
+  [0.5, "Faibles précipitations"],
+  [2, "Précipitations modérées"],
+  [5, "Fortes précipitations"],
+  [10, "Très fortes précipitations"],
+];
 
 export const humidityConditions = {
   0: "Très faible",
