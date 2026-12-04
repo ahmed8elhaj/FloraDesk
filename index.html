@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FloraDesk — Gestion de Pépinière & Météo Agricole</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="min-h-screen bg-[#F8F7FC] text-[#0D1333] font-['Plus_Jakarta_Sans',sans-serif]"
+  >
+    <header class="bg-[#F8F7FC]">
+      <div
+        class="max-w-[1440px] mx-auto px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-4"
+      >
+        <a href="#dashboard" class="flex items-center gap-2">
+          <img
+            src="./assets/images/floradesk-logo.svg"
+            alt=""
+            class="w-10 h-10"
+          />
+          <h1 class="text-2xl font-bold">FloraDesk</h1>
+        </a>
+        <button
+          id="menu-btn"
+          type="button"
+          aria-label="Ouvrir le menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+          class="md:hidden text-2xl"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <nav
+          id="navigation"
+          class="hidden md:flex flex-col md:flex-row items-center gap-2 lg:gap-6 w-full md:w-auto"
+        >
+          <a
+            href="#dashboard"
+            class="px-5 py-2 rounded-full bg-[#EDE5FF] text-[#6938D3] font-semibold"
+          >
+            Accueil
+          </a>
+          <a
+            href="#inventory"
+            class="px-5 py-2 rounded-full hover:bg-[#EDE5FF]"
+          >
+            Inventaire
+          </a>
+          <a href="#weather" class="px-5 py-2 rounded-full hover:bg-[#EDE5FF]">
+            Météo agricole
+          </a>
+        </nav>
+        <div class="hidden lg:flex items-center gap-4">
+          <a
+            href="#inventory"
+            aria-label="Rechercher une plante"
+            class="w-11 h-11 rounded-full border border-[#E5DFF5] flex items-center justify-center hover:bg-[#EDE5FF]"
+          >
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          </a>
+          <button
+            id="alerts-btn"
+            type="button"
+            aria-label="Alertes de stock"
+            class="w-11 h-11 rounded-full border border-[#E5DFF5] flex items-center justify-center hover:bg-[#EDE5FF]"
+          >
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="max-w-[1440px] mx-auto px-4 md:px-8 py-6">
+      <section
+        id="dashboard"
+        class="rounded-3xl bg-[#F0EDFC] lg:bg-[url('./assets/images/hero-plant.svg')] bg-no-repeat bg-cover bg-right px-6 py-10 md:px-10 lg:px-16 lg:py-12"
+      >
+        <div class="flex flex-col gap-4 w-full lg:max-w-[55%]">
+          <p
+            class="flex items-center gap-4 text-sm font-semibold tracking-wide text-[#6D7394]"
+          >
+            VOTRE PÉPINIÈRE
+            <span class="w-12 h-px bg-[#B9A5E8]" aria-hidden="true"></span>
+          </p>
+          <h2 class="text-3xl md:text-4xl xl:text-5xl font-bold tracking-tight">
+            Gérez, cultivez, progressez.
+          </h2>
+          <p class="text-base lg:text-lg text-[#6D7394] max-w-lg">
+            Un espace intelligent pour votre inventaire et le suivi de vos
+            plantes.
+          </p>
+          <div class="flex flex-col sm:flex-row flex-wrap gap-4 mt-2">
+            <button
+              id="add-plant-btn"
+              type="button"
+              class="flex items-center justify-center gap-3 bg-[#6938D3] text-white rounded-full px-7 py-3 font-medium hover:bg-[#5829BC]"
+            >
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              Ajouter une plante
+            </button>
+            <a
+              href="#inventory"
+              class="flex items-center justify-center gap-3 border border-[#DCD6ED] rounded-full px-6 py-3 font-medium hover:bg-white"
+            >
+              <i class="fa-regular fa-circle-play" aria-hidden="true"></i>
+              Voir l'inventaire
+            </a>
+          </div>
+        </div>
+      </section>
+      <section
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1fr_1fr_1fr_1.7fr] gap-5 mt-6"
+        aria-label="Statistiques et météo agricole"
+      >
+        <article
+          class="relative overflow-hidden bg-white rounded-3xl border border-[#EEEBF5] shadow-sm p-5 flex flex-col gap-4 min-h-[160px] min-w-0"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 shrink-0 rounded-xl bg-[#EDE5FF] flex items-center justify-center"
+            >
+              <i
+                class="fa-solid fa-cube text-2xl text-[#6938D3]"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <h3 class="font-medium">Total références</h3>
+          </div>
+          <p id="total-references" class="relative z-10 text-4xl font-bold"></p>
+          <img
+            src="./assets/images/wave-purple.svg"
+            alt=""
+            class="absolute bottom-0 right-0 w-1/2 pointer-events-none"
+          />
+        </article>
+        <article
+          class="relative overflow-hidden bg-white rounded-3xl border border-[#EEEBF5] shadow-sm p-5 flex flex-col gap-4 min-h-[160px] min-w-0"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 shrink-0 rounded-xl bg-[#FFEDD5] flex items-center justify-center"
+            >
+              <i
+                class="fa-solid fa-layer-group text-2xl text-orange-600"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <h3 class="font-medium">Stock total</h3>
+          </div>
+          <p id="total-stock" class="relative z-10 text-4xl font-bold"></p>
+          <img
+            src="./assets/images/wave-orange.svg"
+            alt=""
+            class="absolute bottom-0 right-0 w-1/2 pointer-events-none"
+          />
+        </article>
+        <article
+          class="relative overflow-hidden bg-white rounded-3xl border border-[#EEEBF5] shadow-sm p-5 flex flex-col gap-4 min-h-[160px] min-w-0"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 shrink-0 rounded-xl bg-[#DBEAFE] flex items-center justify-center"
+            >
+              <i
+                class="fa-solid fa-coins text-2xl text-blue-600"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <h3 class="font-medium">Valeur du stock</h3>
+          </div>
+          <p id="stock-value" class="relative z-10 text-4xl font-bold"></p>
+          <img
+            src="./assets/images/wave-blue.svg"
+            alt=""
+            class="absolute bottom-0 right-0 w-1/2 pointer-events-none"
+          />
+        </article>
+        <article
+          id="weather"
+          aria-label="Météo agricole"
+          class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#D4DCFC] to-[#F1E5FA] p-5 pb-10 min-h-[160px] min-w-0 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-4 lg:col-span-3 xl:col-span-1"
+        >
+          <div class="relative z-10 flex items-center gap-3">
+            <i
+              id="weather-icon"
+              class="fa-solid fa-sun text-yellow-400 text-5xl"
+              aria-hidden="true"
+            ></i>
+            <div>
+              <div class="flex items-center gap-1">
+                <i
+                  class="fa-solid fa-location-dot text-xs"
+                  aria-hidden="true"
+                ></i>
+                <select
+                  id="weather-city"
+                  aria-label="Choisir une ville"
+                  class="bg-transparent text-sm font-medium"
+                >
+                  <option value="Youssoufia,Marrakesh-Safi">Youssoufia</option>
+                  <option value="Marrakesh,Marrakesh-Safi">Marrakech</option>
+                  <option value="Casablanca,Casablanca-Settat">
+                    Casablanca
+                  </option>
+                  <option value="Agadir,Souss-Massa">Agadir</option>
+                  <option value="Rabat,Rabat-Sale-Kenitra">Rabat</option>
+                  <option value="Tangier,Tanger-Tetouan-Al Hoceima">
+                    Tanger
+                  </option>
+                  <option value="Fes,Fes-Meknes">Fès</option>
+                  <option value="Meknes,Fes-Meknes">Meknès</option>
+                  <option value="Oujda,Oriental">Oujda</option>
+                  <option value="Tetouan,Tanger-Tetouan-Al Hoceima">
+                    Tétouan
+                  </option>
+                  <option value="Kenitra,Rabat-Sale-Kenitra">Kénitra</option>
+                  <option value="Sale,Rabat-Sale-Kenitra">Salé</option>
+                  <option value="Safi,Marrakesh-Safi">Safi</option>
+                  <option value="El Jadida,Casablanca-Settat">El Jadida</option>
+                  <option value="Beni Mellal,Beni Mellal-Khenifra">
+                    Béni Mellal
+                  </option>
+                  <option value="Khouribga,Beni Mellal-Khenifra">
+                    Khouribga
+                  </option>
+                  <option value="Settat,Casablanca-Settat">Settat</option>
+                  <option value="Mohammedia,Casablanca-Settat">
+                    Mohammedia
+                  </option>
+                  <option value="Nador,Oriental">Nador</option>
+                  <option value="Taza,Fes-Meknes">Taza</option>
+                  <option value="Essaouira,Marrakesh-Safi">Essaouira</option>
+                  <option value="Ouarzazate,Draa-Tafilalet">Ouarzazate</option>
+                  <option value="Errachidia,Draa-Tafilalet">Errachidia</option>
+                  <option value="Taroudant,Souss-Massa">Taroudant</option>
+                  <option value="Tiznit,Souss-Massa">Tiznit</option>
+                  <option value="Guelmim,Guelmim-Oued Noun">Guelmim</option>
+                  <option value="Ifrane,Fes-Meknes">Ifrane</option>
+                  <option value="Azrou,Fes-Meknes">Azrou</option>
+                  <option value="Chefchaouen,Tanger-Tetouan-Al Hoceima">
+                    Chefchaouen
+                  </option>
+                  <option value="Al Hoceima,Tanger-Tetouan-Al Hoceima">
+                    Al Hoceïma
+                  </option>
+                  <option value="Larache,Tanger-Tetouan-Al Hoceima">
+                    Larache
+                  </option>
+                  <option value="Berkane,Oriental">Berkane</option>
+                  <option value="Sidi Bennour,Casablanca-Settat">
+                    Sidi Bennour
+                  </option>
+                  <option value="Chichaoua,Marrakesh-Safi">Chichaoua</option>
+                  <option value="Ben Guerir,Marrakesh-Safi">Benguerir</option>
+                </select>
+              </div>
+              <p id="temperature" class="text-4xl font-bold">24°C</p>
+              <p id="weather-description" class="text-sm">Ensoleillé</p>
+            </div>
+          </div>
+          <div class="relative z-10 flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-wind w-5" aria-hidden="true"></i>
+              <strong id="wind-speed" class="text-sm"> 12 km/h </strong>
+              <small id="wind-speed-description" class="text-[#6D7394]"
+                >Vent</small
+              >
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-droplet w-5" aria-hidden="true"></i>
+              <strong id="precipitation" class="text-sm"> 0 mm </strong>
+              <small id="precipitation-description" class="text-[#6D7394]"
+                >Précipitations</small
+              >
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-droplet w-5" aria-hidden="true"></i>
+              <strong id="humidity" class="text-sm"> 46 % </strong>
+              <small id="humidity-description" class="text-[#6D7394]"
+                >Humidité</small
+              >
+            </div>
+          </div>
+          <img
+            src="./assets/images/wave-weather.svg"
+            alt=""
+            class="absolute bottom-0 left-0 w-full h-10 pointer-events-none"
+          />
+        </article>
+      </section>
+      <aside class="flex items-center gap-4 bg-[#EDE5FF] rounded-2xl p-4 mt-4">
+        <i
+          class="fa-solid fa-lightbulb text-2xl text-[#6938D3]"
+          aria-hidden="true"
+        ></i>
+        <div>
+          <h3 class="font-semibold text-[#6938D3]">Conseil agricole</h3>
+          <p id="weather-advice" class="text-sm">
+            Vérifiez l'humidité du sol avant d'arroser vos plantes.
+          </p>
+        </div>
+      </aside>
+      <section id="inventory" class="mt-8 flex flex-col gap-5">
+        <header class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-2xl md:text-3xl font-bold">Inventaire des plantes</h2>
+          <p id="plants-count" class="text-sm text-[#6D7394]">120 références</p>
+        </header>
+        <div class="flex flex-col xl:flex-row xl:items-center gap-4">
+          <div
+            class="flex items-center gap-3 bg-white border border-[#E5DFF5] rounded-2xl px-4 py-3 w-full xl:w-64 shrink-0"
+          >
+            <i
+              class="fa-solid fa-magnifying-glass text-[#6D7394]"
+              aria-hidden="true"
+            ></i>
+            <input
+              type="search"
+              id="search-input"
+              aria-label="Rechercher une plante"
+              placeholder="Rechercher..."
+              class="bg-transparent w-full outline-none focus-visible:ring-2 focus-visible:ring-[#6938D3]"
+            />
+          </div>
+          <div id="category-filters" class="flex flex-wrap gap-2 flex-1">
+            <button
+              type="button"
+              data-category="all"
+              aria-pressed="true"
+              class="bg-[#6938D3] text-white border border-[#6938D3] rounded-full px-4 py-2 text-sm"
+            >
+              Toutes
+            </button>
+          </div>
+          <select
+            id="sort-select"
+            aria-label="Trier les plantes"
+            class="bg-white border border-[#E5DFF5] rounded-2xl px-4 py-3 text-sm w-full xl:w-auto shrink-0"
+          >
+            <option value="name-asc">Nom : A - Z</option>
+            <option value="name-desc">Nom : Z - A</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="quantity-asc">Stock croissant</option>
+            <option value="quantity-desc">Stock décroissant</option>
+          </select>
+        </div>
+        <div
+          id="plants-container"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+        >
+          <article
+            class="bg-white rounded-3xl border border-[#EEEBF5] shadow-sm overflow-hidden p-3 flex flex-col gap-4"
+          >
+            <img
+              src=""
+              alt="Monstera Deliciosa"
+              class="w-full h-48 object-cover rounded-2xl"
+            />
+            <div class="flex flex-col gap-4 px-2 pb-2 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  class="bg-[#EDE5FF] text-[#6938D3] rounded-full px-3 py-1 text-xs"
+                >
+                  Plante d'intérieur
+                </span>
+                <span class="text-green-700 text-xs font-medium">
+                  <i
+                    class="fa-solid fa-circle text-[8px]"
+                    aria-hidden="true"
+                  ></i>
+                  En stock
+                </span>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">Monstera Deliciosa</h3>
+                <p class="text-sm italic text-[#6D7394]">Monstera deliciosa</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 text-sm">
+                <span class="flex items-center gap-2 text-[#6D7394]">
+                  <i
+                    class="fa-solid fa-sun text-yellow-500"
+                    aria-hidden="true"
+                  ></i>
+                  Mi-ombre
+                </span>
+                <span class="flex items-center gap-2 text-[#6D7394]">
+                  <i
+                    class="fa-solid fa-droplet text-blue-500"
+                    aria-hidden="true"
+                  ></i>
+                  Modéré
+                </span>
+              </div>
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 border-t border-[#EEEBF5] pt-4 mt-auto"
+              >
+                <div>
+                  <p class="text-xs text-[#6D7394]">Prix unitaire</p>
+                  <p class="text-xl font-bold text-[#6938D3]">69,50 DH</p>
+                </div>
+                <div>
+                  <p class="text-xs text-[#6D7394]">Quantité</p>
+                  <p class="font-bold">30 unités</p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <button
+                  type="button"
+                  class="flex-1 bg-[#EDE5FF] text-[#6938D3] rounded-xl py-3 font-medium hover:bg-[#DDD0FA]"
+                >
+                  <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                  Modifier
+                </button>
+                <button
+                  type="button"
+                  aria-label="Supprimer Monstera Deliciosa"
+                  class="bg-red-100 text-red-600 rounded-xl px-4 py-3 hover:bg-red-200"
+                >
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div
+        id="plant-modal"
+        class="fixed inset-0 z-50 flex hidden items-center justify-center bg-black/50 p-4"
+      >
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+          class="bg-white rounded-3xl w-full max-w-2xl max-h-[100vh] overflow-y-auto p-5 md:p-8"
+        >
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div>
+              <h2 id="modal-title" class="text-2xl font-bold">
+                Ajouter une plante
+              </h2>
+              <p class="text-sm text-[#6D7394] mt-2">
+                Renseignez les informations de votre plante.
+              </p>
+            </div>
+            <button
+              id="close-modal-btn"
+              type="button"
+              aria-label="Fermer le formulaire"
+              class="text-[#6D7394] hover:text-red-600 text-xl"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <form id="plant-form" class="flex flex-col gap-6">
+            <input type="hidden" id="plant-id" name="id" />
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="flex flex-col gap-2">
+                <label for="plant-name" class="text-sm font-medium">
+                  Nom de la plante *
+                </label>
+                <input
+                  type="text"
+                  id="plant-name"
+                  name="name"
+                  placeholder="Ex : Menthe Verte"
+                  required
+                  class="border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="scientific-name" class="text-sm font-medium">
+                  Nom scientifique *
+                </label>
+                <input
+                  type="text"
+                  id="scientific-name"
+                  name="scientificName"
+                  placeholder="Ex : Mentha spicata"
+                  required
+                  class="border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="plant-category" class="text-sm font-medium">
+                  Catégorie *
+                </label>
+                <select
+                  id="plant-category"
+                  name="category"
+                  required
+                  class="bg-white border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                >
+                  <option value="">Choisir une catégorie</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="plant-exposition" class="text-sm font-medium">
+                  Exposition *
+                </label>
+                <select
+                  id="plant-exposition"
+                  name="exposition"
+                  required
+                  class="bg-white border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                >
+                  <option value="">Choisir une exposition</option>
+                  <option value="Plein soleil">Plein soleil</option>
+                  <option value="Mi-ombre">Mi-ombre</option>
+                  <option value="Ombre">Ombre</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="plant-watering" class="text-sm font-medium">
+                  Arrosage *
+                </label>
+                <select
+                  id="plant-watering"
+                  name="watering"
+                  required
+                  class="bg-white border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                >
+                  <option value="">Choisir un arrosage</option>
+                  <option value="Faible">Faible</option>
+                  <option value="Modéré">Modéré</option>
+                  <option value="Fréquent">Fréquent</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="plant-quantity" class="text-sm font-medium">
+                  Quantité *
+                </label>
+                <input
+                  type="number"
+                  id="plant-quantity"
+                  name="quantity"
+                  placeholder="Ex : 46"
+                  min="0"
+                  step="1"
+                  required
+                  class="border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                />
+              </div>
+              <div class="flex flex-col gap-2 md:col-span-2">
+                <label for="plant-price" class="text-sm font-medium">
+                  Prix unitaire (DH) *
+                </label>
+                <input
+                  type="number"
+                  id="plant-price"
+                  name="price"
+                  placeholder="Ex : 15.00"
+                  min="0"
+                  step="0.01"
+                  required
+                  class="border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                />
+              </div>
+              <div class="flex flex-col gap-2 md:col-span-2">
+                <label for="plant-image" class="text-sm font-medium">
+                  URL de l'image *
+                </label>
+                <input
+                  type="url"
+                  id="plant-image"
+                  name="image"
+                  placeholder="https://..."
+                  required
+                  class="border border-[#E5DFF5] rounded-xl px-4 py-3 focus:outline-none focus:border-[#6938D3]"
+                />
+              </div>
+            </div>
+            <div
+              class="flex flex-col sm:flex-row justify-end gap-3 border-t border-[#EEEBF5] pt-5"
+            >
+              <button
+                id="cancel-form-btn"
+                type="button"
+                class="border border-[#E5DFF5] text-[#6D7394] rounded-xl px-6 py-3 font-medium hover:bg-[#F8F7FC]"
+              >
+                Annuler
+              </button>
+              <button
+                id="save-plant-btn"
+                type="submit"
+                class="bg-[#6938D3] text-white rounded-xl px-6 py-3 font-medium hover:bg-[#5829BC]"
+              >
+                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                Enregistrer
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
